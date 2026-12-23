@@ -27,6 +27,8 @@
   <script defer src="continuity.js?v=motion1"></script>
   <link rel="stylesheet" href="study.css?v=motion1">
   <script defer src="study.js?v=motion1"></script>
+  <link rel="stylesheet" href="letter.css">
+  <script defer src="letter.js"></script>
 </head>
 <body>
   <a class="skip" href="#main" data-t="skip">跳至内容</a>
@@ -37,6 +39,7 @@
       <a href="#collection" data-t="navCollection">系列</a>
       <button class="nav-studio" type="button" data-action="studio" data-t="studio">试戴间</button>
       <a class="nav-wide" href="#presentes" data-t="navGifts">送礼</a>
+      <a class="memoir-link" href="#our-story"><span data-letter="nav"></span><svg viewBox="0 0 26 20" aria-hidden="true"><path d="M1 1.5h24v17H1zM1 2l12 9L25 2M1 18l8-8M25 18l-8-8"/></svg></a>
     </nav>
     <div class="mast-tools">
       <button class="music-link" type="button" id="music-toggle" popovertarget="mini-player" aria-controls="mini-player" aria-expanded="false" aria-label="Som da Calçada">
@@ -151,6 +154,7 @@
       <a href="#presentes" data-t="giftTitle">礼盒套装</a>
       <a href="#embalagem" data-t="packageTitle">佩巾包装</a>
       <a href="#som" data-t="musicTitle">Som da Calçada</a>
+      <a class="story-shortcut" href="#our-story"><span data-letter="nav"></span> <span lang="pt-BR">Me traz um lenço</span></a>
     </nav>
     <section class="store-section ways" id="jeitos" aria-labelledby="wear-title">
       <div class="section-head">
@@ -180,6 +184,11 @@
         </figure>
         <div id="gift-kits" class="gift-kits"></div>
       </div>
+      <a class="gift-dedication" href="#our-story">
+        <span data-letter="campaign"></span>
+        <strong data-letter="gift"></strong>
+        <span><span data-letter="nav"></span> ↘</span>
+      </a>
     </section>
 
     <section class="store-section packages" id="embalagem" aria-labelledby="package-title">
@@ -223,16 +232,54 @@
         <details class="sound-credit"><summary data-t="musicCredits">音乐版权</summary><p>Kevin MacLeod (Incompetech) · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p><div id="music-sources"></div></details>
       </div>
     </section>
+    <section id="our-story" aria-labelledby="memoir-title">
+      <div class="memoir-page">
+        <div class="memoir-kicker"><span id="memoir-name" data-letter="nav"></span><span class="ink-dash"></span><span id="memoir-count"></span></div>
+        <div class="memoir-type" aria-live="polite" aria-atomic="true">
+          <h2 lang="pt-BR" id="memoir-title"></h2>
+          <p id="memoir-sub"></p>
+          <p id="memoir-text"></p>
+        </div>
+        <div class="memoir-tools">
+          <button class="open-letter" type="button" aria-haspopup="dialog" aria-controls="founders-letter">
+            <svg viewBox="0 0 26 20" aria-hidden="true"><path d="M1 1.5h24v17H1zM1 2l12 9L25 2M1 18l8-8M25 18l-8-8"/></svg>
+            <span data-letter="read"></span>
+          </button>
+          <div class="memory-nav">
+            <button type="button" data-turn="-1">←</button><button type="button" data-turn="1">→</button>
+          </div>
+        </div>
+      </div>
+      <figure class="memoir-image">
+        <img src="assets/letter-suitcase.webp" loading="lazy" width="1122" height="1402" alt="">
+        <div class="postmark" aria-hidden="true">
+          <svg viewBox="0 0 130 130" fill="none" stroke="currentColor">
+            <defs><path id="post-circle" d="M65 65m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"/></defs>
+            <circle cx="65" cy="65" r="61"/><circle cx="65" cy="65" r="38"/>
+            <text stroke="none" fill="currentColor"><textPath href="#post-circle" textLength="280">PARA MINHA MÃE ✳ SOL DE CALÇADA ✳ </textPath></text>
+          </svg>
+          <img src="assets/sign.svg" alt="">
+        </div>
+      </figure>
+    </section>
   </main>
 
   <div class="footer-ribbon" aria-hidden="true"><span>Sol de Calçada · São Paulo — Guangzhou · Sol de Calçada · São Paulo — Guangzhou · Sol de Calçada</span></div>
   <footer class="footer">
     <img src="assets/sol-logo.svg" alt="Sol de Calçada" width="112" height="58">
-    <p data-t="previewNote">系列预览 · 广州系列概念图 · 仅供测试下单</p>
+    <div class="endnote"><a href="#our-story" data-letter="tagline"></a><p data-t="previewNote">系列预览 · 广州系列概念图 · 仅供测试下单</p></div>
     <a href="#top" data-t="backTop">返回顶部 ↑</a>
   </footer>
   <dialog id="panel" aria-labelledby="panel-title"><div id="panel-inner"></div></dialog>
   <dialog id="studio" aria-labelledby="studio-name"></dialog>
+  <dialog id="founders-letter" aria-labelledby="letter-title">
+    <div class="letter-bar"><span data-letter="from"></span><button type="button" autofocus data-close-letter>×</button></div>
+    <article class="letter-paper">
+      <header><img src="assets/sign.svg" width="44" height="38" alt=""><h2 id="letter-title" data-letter="title"></h2><p data-letter="thought"></p></header>
+      <div class="letter-body"></div>
+      <footer><img src="assets/sol-logo.svg" width="152" height="78" alt="Sol de Calçada"><button type="button" data-letter="return" data-close-letter></button></footer>
+    </article>
+  </dialog>
   <noscript>请启用 JavaScript 以查看造型、试戴和测试结账。 Enable JavaScript for the fitting room and test checkout.</noscript>
 </body>
 </html>
