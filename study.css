@@ -1,0 +1,82 @@
+/* Campaign, gift and signature animations. */
+.cut-scene{position:absolute;inset:0;overflow:hidden;pointer-events:none;background:#152f30;isolation:isolate}
+.cut-scene[hidden]{display:none}
+.cut-scene .sun-field{position:absolute;inset:0;background:radial-gradient(ellipse at 70% 15%,#236658,#143d38 62%,#0b282a)}
+.cut-scene svg{width:100%;height:100%;position:absolute;inset:0;overflow:visible}
+.cut-silk{position:absolute;left:0;top:0;transform-origin:0 0;background:url("assets/quadra-print.webp") center 49% / 117.65% 114.95% no-repeat;box-shadow:0 2px 3px #08202970,0 16px 38px #0713166b;will-change:transform}
+.cut-name{position:absolute;left:var(--gutter);display:flex;align-items:center;gap:.42em;overflow:hidden;color:#ffd27c;font:400 clamp(1.75rem,3.1vw,4.8rem)/1.24 var(--display);white-space:nowrap;letter-spacing:-.02em}
+.cut-name i{width:.98em;height:1px;background:currentColor;transform-origin:center}
+.cut-name span{display:block}
+.hero-image>.cut-scene{z-index:1}
+.hero-image>#walk-control,.hero-image>.walk-progress{z-index:3}
+.hero-image>.cut-scene .cut-name{bottom:calc(var(--copy-depth) + 10px)}
+#top.print-frame .hero-main{text-shadow:0 2px 15px #091d2080}
+#top .hero-image #walk{transform-origin:50% 50%}
+.film-stage{position:relative;isolation:isolate;overflow:hidden}
+.film-stage .cut-name{left:5%;top:40%;font-size:clamp(1rem,3.5vw,2.9rem)}
+.film-stage .cut-scene{mask-image:linear-gradient(black 78%,#000b 88%,transparent 100%)}
+.story-copy #story-title{overflow:hidden;padding-block:.13em;margin-block:-.02em -.13em}
+#story-title .story-word{display:inline-block}
+#gift-collection-art{position:relative}
+#gift-collection-art .lid-wipe{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.lid-board{position:absolute;inset:0;transform-origin:center top;overflow:hidden;background:linear-gradient(103deg,#ecc6a2,#ffe9ca 48%,#e7b99b);box-shadow:0 4px 10px #59112480}
+.lid-board:before{content:"";position:absolute;inset:5%;border:1px solid #a6614166}
+.lid-board:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#ffffff19,#fff0 50%,#6b290710),linear-gradient(#fff0 95%,#ae6a4b99 96%)}
+.lid-board .lid-mark{position:absolute;left:50%;top:47%;width:54%;aspect-ratio:2;transform:translate(-50%,-50%);background:url("assets/sol-logo.svg") center/contain no-repeat;mix-blend-mode:multiply}
+.gift-collection .unpack{margin:14px auto 0;display:flex;align-items:center;gap:.55em;font:500 .89rem var(--sans);border-bottom:1px solid currentColor;padding:7px 0;min-height:40px}
+.gift-collection .unpack svg{width:1.15em;height:1.15em;transition:transform .4s}
+.gift-collection .unpack:hover svg{transform:rotate(-36deg)}
+@media(max-width:760px){
+ .hero-image>.cut-scene .cut-name{font-size:clamp(1.4rem,6vw,2rem);bottom:calc(var(--copy-depth) + 4px)}
+ .film-stage .cut-name{font-size:4vw}
+}
+@media(prefers-reduced-motion:reduce){
+ .cut-scene,.lid-wipe,.gift-collection .unpack{display:none}
+}
+.cut-scene svg{mask-image:linear-gradient(black 0%,black 39%,transparent 73%)}
+.cut-scene .cut-name span:last-child{font:480 .43em/1 var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.hero-image>.cut-scene:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#061c24d9,transparent 48%),linear-gradient(55deg,#0517299c,transparent 64%);opacity:var(--shade,1)}
+.hero-image>.cut-scene .cut-name{z-index:1}
+.cut-scene .sun-field,.cut-scene svg{z-index:-2}
+
+.lid-backing:before{content:"";position:absolute;inset:0;transform:translateX(45%);background:url("assets/box-summer.webp") 0 0/122% 150% no-repeat}
+[data-box-season^=winter] .lid-backing:before{background-image:url("assets/box-winter.webp")}
+[data-box-season=trio] .lid-backing:before{background-image:url("assets/gift-collection.webp");background-size:145% 180%}
+@media(max-width:760px){
+ .hero-image>.cut-scene svg{mask-image:linear-gradient(black 36%,transparent 63%)}
+}
+
+/* Leave a clear strip below the colour boundary for the travelling sun. */
+.draw-signatures .seam{
+  height:clamp(100px,11.8vw,174px);
+  overflow:hidden;
+  color:#c87a25;
+}
+.draw-signatures .seam .thread{stroke-linecap:round;stroke-dasharray:none}
+.draw-signatures .seam .thread-tip{stroke:currentColor;stroke-width:2px;stroke-linecap:round;stroke-linejoin:round}
+.draw-signatures .signature{
+  position:absolute;top:0;left:0;width:clamp(96px,11.4vw,158px);aspect-ratio:1000/512;
+  margin-right:var(--gutter);
+}
+.draw-signatures .signature::before,.draw-signatures .signature::after{
+  content:"";position:absolute;inset:0;background:url("assets/sol-logo.svg") center/contain no-repeat;
+}
+.draw-signatures .signature::before{clip-path:inset(0 0 51% 0)}
+.draw-signatures .signature::after{
+  clip-path:inset(49% 0 0 0);opacity:var(--letters,0);
+  transform:translateY(calc((1 - var(--letters,0))*10%));
+}
+@media(max-width:760px){
+  .draw-signatures .seam .thread-tip{stroke-width:1.65px}
+}
+.draw-signatures .ink{stroke:currentColor;stroke-width:2.25px;stroke-linecap:round;stroke-dasharray:1 1}
+.draw-signatures .eye{stroke-width:3px}
+.draw-again{position:absolute;inset:0;width:100%;height:100%;pointer-events:auto;touch-action:pan-y pinch-zoom;cursor:grab;-webkit-tap-highlight-color:transparent}
+.draw-again:active{cursor:grabbing}
+.draw-again:focus-visible{outline:2px solid var(--wine);outline-offset:-4px}
+@media(prefers-reduced-motion:no-preference){
+ .drawn.over-smile .wink{transform-box:fill-box;transform-origin:center;animation:ink-wink .49s ease}
+ .drawn .signature:before{transform-origin:50% 24%;transition:transform .34s ease-out}
+ .drawn:has(.draw-again:hover,.draw-again:focus-visible) .signature:before{transform:translateY(-3%) scale(1.09)}
+}
+@keyframes ink-wink{35%,59%{transform:rotate(-78deg) scaleY(.8)}}

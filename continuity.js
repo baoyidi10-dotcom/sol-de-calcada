@@ -69,7 +69,7 @@
   // A single, reversible scroll rhythm for line drawing, photography and the record.
   if(window.gsap && window.ScrollTrigger){
     gsap.matchMedia().add('(prefers-reduced-motion: no-preference)',()=>{
-      document.querySelectorAll('.seam').forEach(seam=>{
+      document.querySelectorAll('main:not(.draw-signatures) .seam').forEach(seam=>{
         const play=gsap.timeline({scrollTrigger:{trigger:seam,start:'top 98%',end:'bottom 34%',scrub:.55}});
         play.fromTo(seam.querySelector('.thread'),{strokeDashoffset:1},{strokeDashoffset:0,ease:'none',duration:1})
             .from(seam.querySelector('.seam-sun'),{scale:.55,opacity:0,rotation:-30,duration:.44,ease:'power2.out'},.38);

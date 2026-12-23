@@ -10,11 +10,14 @@ const miniTracks = document.querySelector('#mini-tracks');
 const miniPlay = document.querySelector('#mini-play');
 
 const tracks = [
-  {name:'Bossa Antigua', time:'4:43', file:'Bossa_Antigua_%28ISRC_USUAN1700069%29.mp3'},
-  {name:'Casa Bossa Nova', time:'4:02', file:'Casa_Bossa_Nova_%28ISRC_USUAN1600012%29.mp3'},
-  {name:'Samba Isobel', time:'4:10', file:'Samba_Isobel_%28ISRC_USUAN1700071%29.mp3'},
-  {name:'Modern Jazz Samba', time:'4:09', file:'Modern_Jazz_Samba_%28ISRC_USUAN1100153%29.mp3'}
+  {src:'assets/som-0.mp3', name:'Bossa Antigua', time:'4:43', file:'Bossa_Antigua_%28ISRC_USUAN1700069%29.mp3'},
+  {src:'assets/som-1.mp3', name:'Casa Bossa Nova', time:'4:02', file:'Casa_Bossa_Nova_%28ISRC_USUAN1600012%29.mp3'},
+  {src:'assets/som-2.mp3', name:'Samba Isobel', time:'4:10', file:'Samba_Isobel_%28ISRC_USUAN1700071%29.mp3'},
+  {src:'assets/som-3.mp3', name:'Modern Jazz Samba', time:'4:09', file:'Modern_Jazz_Samba_%28ISRC_USUAN1100153%29.mp3'}
 ];
+// Keep each recording attached to its title, independent of playlist position.
+const opener = tracks.findIndex(track => track.name === playlist.dataset.firstTrack);
+if (opener > 0) tracks.unshift(...tracks.splice(opener, 1));
 const winterSleeves = {garoa:'#e7b85a',vitrine:'#d6a0aa',neblina:'#b9a9bd',serra:'#b8c8a9'};
 // Source crops isolate the revised textile from the flat Guangzhou boards.
 const fabricCrops = {
@@ -211,7 +214,7 @@ function setTrack(index, play = false) {
   const changed = playingTrack !== index || !soundtrack.getAttribute('src');
   playingTrack = index;
   musicStatus.hidden = true;
-  if (changed) soundtrack.src = `assets/som-${index}.mp3`;
+  if (changed) soundtrack.src = tracks[index].src;
   if (play && (changed || soundtrack.paused)) {
     soundtrack.play().catch(error => { if (error.name !== 'AbortError') audioError(); });
   } else if (play) soundtrack.pause();
