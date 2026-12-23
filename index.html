@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore the Sol de Calçada scarf collection, from Brazilian street scenes to details inspired by Guangzhou.">
+  <meta name="theme-color" content="#652332">
+  <title>Sol de Calçada — Street light</title>
+  <link rel="preload" href="assets/quadra-poster.jpg" as="image">
+  <link rel="stylesheet" href="style.css?v=review9">
+  <script defer src="vendor/gsap.min.js"></script>
+  <script defer src="vendor/ScrollTrigger.min.js"></script>
+  <script defer src="vendor/MotionPathPlugin.min.js"></script>
+  <script defer src="glide.js?v=review9"></script>
+  <script defer src="copy.js?v=review9"></script>
+  <script defer src="sizing.js?v=review9"></script>
+  <script defer src="site.js?v=review9"></script>
+  <script defer src="storefront.js?v=review9"></script>
+  <link rel="stylesheet" href="campaign.css?v=review9">
+  <link rel="stylesheet" href="motion.css?v=review9">
+  <script defer src="motion.js?v=review9"></script>
+  <link rel="stylesheet" href="studio.css?v=review9">
+  <script defer src="editorial.js"></script>
+  <script defer src="studio.js?v=review9"></script>
+  <link rel="stylesheet" href="continuity.css?v=8">
+  <script defer src="continuity.js?v=8"></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-t="skip">跳至内容</a>
+  <header class="masthead">
+    <a class="brand" href="#top" aria-label="Sol de Calçada"><img src="assets/sol-logo.svg" alt="Sol de Calçada" width="100" height="51"></a>
+    <nav class="mast-nav" aria-label="导航" data-aria="navigation">
+      <a href="#looks" data-t="navLooks">造型</a>
+      <a href="#collection" data-t="navCollection">系列</a>
+      <button class="nav-studio" type="button" data-action="studio" data-t="studio">试戴间</button>
+      <a class="nav-wide" href="#presentes" data-t="navGifts">送礼</a>
+    </nav>
+    <div class="mast-tools">
+      <button class="music-link" type="button" id="music-toggle" popovertarget="mini-player" aria-controls="mini-player" aria-expanded="false" aria-label="Som da Calçada">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M9 18V5l11-2v13M9 8l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="17" cy="16" rx="3" ry="2"/></svg>
+      </button>
+      <label class="screen-reader" for="language" data-t="language">网站语言</label>
+      <select id="language">
+        <option value="zh">简中</option><option value="en">EN</option><option value="pt">PT-BR</option>
+      </select>
+      <button class="bag-trigger" type="button" data-action="bag">
+        <span data-t="bag">购物袋</span><svg class="bag-icon" aria-hidden="true" viewBox="0 0 24 26" width="23" height="25" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 8h16l2 16H2zm4 1V6a4 4 0 0 1 8 0v3"/></svg><span id="bag-count" aria-live="polite">0</span>
+      </button>
+    </div>
+    <section id="mini-player" class="mini-player" popover aria-labelledby="mini-title">
+      <div class="mini-head"><h2 id="mini-title">Som da Calçada</h2>
+      <button type="button" id="mini-play" class="mini-play" data-t="playMusic">播放音乐</button></div>
+      <div id="mini-tracks" class="playlist" data-aria="tracks" aria-label="曲目"></div>
+    </section>
+  </header>
+
+  <main id="main">
+    <div class="passage">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="interlude" aria-hidden="true">
+        <div class="lettering"><div class="brand-line"></div><div class="city-line"></div></div>
+      </div>
+      <div class="transfer" aria-hidden="true"><img alt="" src="assets/quadra-look.webp"></div>
+      <svg class="court-trace" viewBox="0 0 1000 600" preserveAspectRatio="none" fill="none" aria-hidden="true">
+        <path pathLength="1" d="M-10 345 C174 275 221 634 32 530 C-82 467 156 282 310 443 S603 650 774 414 S1008 216 962 281 S707 245 883 20 L921 -23"/>
+      </svg>
+      <div class="passage-sun" aria-hidden="true"></div>
+      <figure class="hero-image">
+        <img src="assets/quadra-poster.jpg" alt="佩戴蓝色和橙色 Sol de Quadra 方巾的模特" width="882" height="887" fetchpriority="high">
+        <video id="walk" muted playsinline preload="none" aria-hidden="true" disablepictureinpicture></video>
+        <div class="walk-progress" aria-hidden="true"></div>
+        <button type="button" id="walk-control" hidden></button>
+        <figcaption class="screen-reader" aria-live="polite"><span id="hero-name">Sol de Quadra</span><span id="hero-place">São Paulo</span></figcaption>
+      </figure>
+      <div class="hero-copy">
+        
+        <div class="hero-main">
+          <h1 id="hero-title" >Sol de Quadra</h1>
+          <p class="hero-desc" >以圣保罗球场为灵感，让广式几何纹样沿着球场线展开。</p>
+          <div class="hero-actions">
+            <button class="film-button" type="button" data-action="film"><svg aria-hidden="true" viewBox="0 0 42 42" width="38" height="38"><circle cx="21" cy="21" r="20" stroke="currentColor" fill="none"/><path fill="currentColor" d="M17 14L28 21L17 28Z"/></svg><span data-t="film">观看走秀短片</span></button>
+            <button class="hero-link" type="button" data-action="hero-fit"><span data-t="try">试戴这款</span><span aria-hidden="true">↗</span></button>
+            <a class="hero-link" href="#looks"><span data-t="explore">探索系列</span><span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        <div class="hero-picker">
+          <div class="hero-seasons" role="group" data-aria="filterLabel" aria-label="筛选系列">
+            <button type="button" data-hero-season="summer" data-t="summer" aria-pressed="true">夏日</button>
+            <button type="button" data-hero-season="winter" data-t="winter" aria-pressed="false">冬日</button>
+          </div>
+          <div id="hero-scarves" class="hero-scarves" role="group" data-aria="chooseScarf" aria-label="选择围巾"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="looks" id="looks" aria-labelledby="looks-title">
+      <div class="section-head">
+        <div><h2 id="looks-title" data-t="ringTitle">造型一览</h2><p data-t="ringHint">左右滑动切换造型，选中后进入试戴。</p></div>
+        <div class="ring-controls"><span id="look-count"></span>
+          <button type="button" id="previous" aria-label="上一款造型" data-aria="previous">←</button>
+          <button type="button" id="next" aria-label="下一款造型" data-aria="next">→</button>
+        </div>
+      </div>
+      <div class="ring-stage" id="ring-stage" role="group" aria-label="造型一览" data-aria="ringTitle" tabindex="0">
+        <div class="ring-track" id="ring-track"></div>
+      </div>
+      <div class="ring-caption">
+        <div class="ring-current" aria-live="polite"><h3 id="look-name">Sol de Quadra</h3><p id="look-place">São Paulo</p></div>
+        <button class="action dark" type="button" data-action="ring-fit"><span data-t="try">试戴这款</span><span aria-hidden="true">↗</span></button>
+      </div>
+      <div class="ring-picker" id="ring-picker" role="group" aria-label="选择造型" data-aria="chooseLook"></div>
+    </section>
+
+    </div>
+    <section class="collection" id="collection" aria-labelledby="collection-title">
+      <div class="section-head">
+        <div><h2 id="collection-title" data-t="collectionTitle">方巾与围巾</h2><p data-t="collectionBody">巴西街头的色彩，与广州衣饰的细节相遇。</p></div>
+        <div class="filters" id="filters" role="group" aria-label="筛选系列" data-aria="filterLabel">
+          <button type="button" data-filter="all" data-t="all" aria-pressed="true">全部</button>
+          <button type="button" data-filter="summer" data-t="summer" aria-pressed="false">夏日</button>
+          <button type="button" data-filter="winter" data-t="winter" aria-pressed="false">冬日</button>
+        </div>
+      </div>
+      <div id="view-switch" class="view-switch" role="group" data-aria="catalogView" hidden>
+        <button type="button" data-mode="rail" aria-controls="varal">
+          <svg viewBox="0 0 24 20" aria-hidden="true"><path d="M1 3h22M5 1v6m4-6v6m6-6v6m4-6v6M3 7h8v8H3zM14 7h7v11h-7z"/></svg><span data-t="rail"></span>
+        </button>
+        <button type="button" data-mode="grid" aria-controls="catalog">
+          <svg viewBox="0 0 24 20" aria-hidden="true"><path d="M3 1h7v7H3zM14 1h7v7h-7zM3 12h7v7H3zM14 12h7v7h-7z"/></svg><span data-t="grid"></span>
+        </button>
+      </div>
+      <div class="catalog" id="catalog"></div>
+      <div id="varal" hidden>
+        <div class="rail-window"><div class="rail-rod"></div></div>
+        <div class="rail-caption">
+          <div class="rail-names"><h3></h3><p></p></div>
+          <div class="rail-nav">
+            <button type="button" data-step="-1" data-aria="previous">←</button>
+            <output></output>
+            <button type="button" data-step="1" data-aria="next">→</button>
+          </div>
+          <button type="button" class="action dark" id="rail-fit"><span data-t="try"></span><span aria-hidden="true">↗</span></button>
+        </div>
+      </div>
+    </section>
+    <nav class="store-strip" aria-label="系列指南" data-aria="storeGuide">
+      <a href="#jeitos" data-t="wearTitle">佩戴指南</a>
+      <a href="#presentes" data-t="giftTitle">礼盒套装</a>
+      <a href="#embalagem" data-t="packageTitle">佩巾包装</a>
+      <a href="#som" data-t="musicTitle">Som da Calçada</a>
+    </nav>
+    <section class="store-section ways" id="jeitos" aria-labelledby="wear-title">
+      <div class="section-head">
+        <div><h2 id="wear-title" data-t="wearTitle">佩戴指南</h2><p data-t="wearIntro">从领口到发间，一条方巾有多种戴法。</p></div>
+        <div class="filters store-filters" id="wear-filters" role="group" data-aria="filterLabel" aria-label="筛选系列">
+          <button type="button" data-wear-season="summer" data-t="summer">夏日</button>
+          <button type="button" data-wear-season="winter" data-t="winter">冬日</button>
+        </div>
+      </div>
+      <div id="wear-options" class="wear-options" role="group" data-aria="chooseScarf" aria-label="选择围巾"></div>
+      <div id="wear-views" class="wear-views"></div>
+      <div class="wear-end"><p data-t="wearNote">广州系列搭配示意。</p><button id="wear-try" type="button" class="action pale"><span data-t="try">试戴这款</span></button></div>
+    </section>
+
+    <section class="store-section gifts" id="presentes" aria-labelledby="gifts-title">
+      <div class="section-head">
+        <div><h2 id="gifts-title" data-t="giftTitle">礼盒套装</h2><p data-t="giftIntro">自选两条或三条围巾，搭配品牌礼盒。</p></div>
+        <div class="filters store-filters" id="kit-filters" role="group" data-aria="filterLabel" aria-label="筛选系列">
+          <button type="button" data-kit-season="summer" data-t="summer">夏日</button>
+          <button type="button" data-kit-season="winter" data-t="winter">冬日</button>
+        </div>
+      </div>
+      <div class="gift-layout">
+        <figure class="gift-collection">
+          <div id="gift-collection-art"></div>
+          <figcaption><span data-t="boxClosed"></span><span data-t="boxOpen"></span></figcaption>
+        </figure>
+        <div id="gift-kits" class="gift-kits"></div>
+      </div>
+    </section>
+
+    <section class="store-section packages" id="embalagem" aria-labelledby="package-title">
+      <div class="section-head">
+        <div><h2 id="package-title" data-t="packageTitle">围巾包装</h2><p data-t="packageIntro">每款围巾都有自己的包装图案。</p></div>
+        <div class="filters store-filters" id="package-filters" role="group" data-aria="filterLabel" aria-label="筛选系列">
+          <button type="button" data-package-season="summer" data-t="summer">夏日</button>
+          <button type="button" data-package-season="winter" data-t="winter">冬日</button>
+        </div>
+      </div>
+      <div id="package-grid" class="package-grid"></div>
+    </section>
+
+    <section class="story" id="stories" aria-labelledby="story-title">
+      <figure class="story-art"><img src="assets/caju-market.webp" alt="" loading="lazy"></figure>
+      <article class="story-page">
+        <header><span data-t="storyTitle"></span><span id="story-count"></span></header>
+        <article class="story-copy" aria-live="polite" aria-atomic="true">
+          <span id="story-place"></span>
+          <h2 id="story-title"></h2>
+          <p id="story-body"></p>
+        </article>
+        <footer><button class="story-try" data-t="try" type="button"></button>
+          <nav class="story-arrows" data-aria="chooseScarf"><button data-story="-1" data-aria="previous" type="button">←</button>
+            <button data-story="1" data-aria="next" type="button">→</button></nav>
+        </footer>
+        <aside class="story-line" aria-hidden="true"></aside>
+      </article>
+    </section>
+
+    <section class="store-section soundtrack" id="som" aria-labelledby="music-title">
+      <div class="album"><button class="record" type="button" hidden>
+        <span class="vinyl" aria-hidden="true"><span class="record-label"></span></span>
+        <span class="record-play" aria-hidden="true"></span>
+      </button></div>
+      <div class="music-controls">
+        <div><h2 id="music-title" data-t="musicTitle">Som da Calçada</h2><p data-t="musicIntro">边挑围巾，边听波萨诺瓦与桑巴。</p></div>
+        <div id="playlist" class="playlist" role="group" data-aria="tracks" aria-label="曲目"></div>
+        <audio id="soundtrack" controls preload="none" data-aria="musicTitle" aria-label="Som da Calçada"></audio>
+        <p id="music-status" class="note" role="status" hidden></p>
+        <details class="sound-credit"><summary data-t="musicCredits">音乐版权</summary><p>Kevin MacLeod (Incompetech) · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p><div id="music-sources"></div></details>
+      </div>
+    </section>
+  </main>
+
+  <div class="footer-ribbon" aria-hidden="true"><span>Sol de Calçada · São Paulo — Guangzhou · Sol de Calçada · São Paulo — Guangzhou · Sol de Calçada</span></div>
+  <footer class="footer">
+    <img src="assets/sol-logo.svg" alt="Sol de Calçada" width="112" height="58">
+    <p data-t="previewNote">系列预览 · 广州系列概念图 · 仅供测试下单</p>
+    <a href="#top" data-t="backTop">返回顶部 ↑</a>
+  </footer>
+  <dialog id="panel" aria-labelledby="panel-title"><div id="panel-inner"></div></dialog>
+  <dialog id="studio" aria-labelledby="studio-name"></dialog>
+  <noscript>请启用 JavaScript 以查看造型、试戴和测试结账。 Enable JavaScript for the fitting room and test checkout.</noscript>
+</body>
+</html>
