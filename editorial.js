@@ -35,40 +35,98 @@ const chapters = [
 (() => {
   const chapter=document.querySelector('#stories');
   const photo=chapter.querySelector('.story-art img');
-  let index=1;
+  const art=chapter.querySelector('.story-art'), reveal=art.querySelector('.story-print');
+  const cloth=art.querySelector('.unfolded'), slider=art.querySelector('.story-slider');
+  const card=chapter.querySelector('.journey-note');
+  let index=1,revision=0,stampReady=false;
+  // The illustration sheet is shared with the postcard desk. Fetch only
+  // when a reader is approaching this chapter or opening the desk.
+  const waiting=new IntersectionObserver(([entry])=>{
+    if(!entry.isIntersecting)return;
+    stampReady=true;
+    card.querySelector('i').style.background=stampArt(index);
+    waiting.disconnect();
+  },{rootMargin:'600px 0px'});
+  waiting.observe(chapter);
+  function updateDetail(value,animate=false){
+    slider.value=value;
+    const state=Number(slider.value);
+    const opened=state>=50;
+    art.classList.toggle('showing-print',opened);
+    art.classList.toggle('at-limit',state<3||state>97);
+    art.classList.toggle('unfurl',animate&&!reduceMotion.matches);
+    art.style.setProperty('--edge',(100-state)+'%');
+    reveal.setAttribute('aria-pressed',String(opened));
+    reveal.querySelector('span').textContent=t(opened?'streetView':'unveil');
+    const description=[state+'% 印花',state+'% print',state+'% de estampa'][languages[lang].index];
+    slider.setAttribute('aria-valuetext',description);
+    slider.setAttribute('aria-label',t('compare')+' · '+products[index].name);
+  }
+  slider.oninput=()=>updateDetail(slider.value);
+  slider.addEventListener('keydown',e=>{if(e.key==='Escape')updateDetail(12,true)});
+  reveal.onclick=()=>updateDetail(slider.valueAsNumber>=50?12:100,true);
   function paintStory(direction=0) {
-    const item=products[index];
+    const item=products[index], request=++revision;
     const [shade,...text]=chapters[index];
     const src=index===1?'assets/caju-market.webp':asset(item.id,'city');
-    const previous=photo.cloneNode(false);
+    const ease=direction&&!reduceMotion.matches&&window.gsap;
+    const previous=ease&&photo.complete&&photo.naturalWidth?photo.cloneNode(false):null;
+    art.querySelectorAll('.outgoing').forEach(el=>el.remove());
     photo.src=src;
-    photo.alt=item.name+' · '+item.place;
-    photo.loading='eager';
+    photo.alt=item.name+' · '+placeName(item);
+    if(direction)photo.loading='eager';
     chapter.style.backgroundColor=shade;
+    chapter.dataset.scarf=item.id;
     chapter.querySelector('#story-title').textContent=item.name;
-    chapter.querySelector('#story-place').textContent=item.place+'   /   Guangzhou';
+    chapter.querySelector('#story-place').textContent=placeName(item)+'   /   Guangzhou';
     chapter.querySelector('#story-body').textContent=text[languages[lang].index];
     chapter.querySelector('#story-count').textContent=ordinal(index)+' / 08';
     chapter.querySelector('.story-line').style.setProperty('--pos',index);
-    if(!direction || reduceMotion.matches || !window.gsap)return;
-    chapter.querySelector('.outgoing')?.remove();
-    previous.className='outgoing';
-    previous.alt='';
-    photo.after(previous);
-    gsap.to(previous,{clipPath:direction>0?'inset(0 100% 0 0)':'inset(0 0 0 100%)',ease:'power3.inOut',duration:.68,onComplete:()=>previous.remove()});
-    gsap.fromTo(photo,{scale:1.12,xPercent:direction*3},{scale:1,xPercent:0,duration:.89,ease:'power3.out',overwrite:true});
-    gsap.fromTo('.story-copy > *',{y:14,opacity:0},{y:0,opacity:1,stagger:.05,duration:.38,ease:'power2.out',overwrite:true});
+    card.dataset.card=item.id;
+    if(stampReady)card.querySelector('i').style.background=stampArt(index);
+    cloth.style.cssText=fabricStyle(item.id);
+    updateDetail(12);
+    if(!ease)return;
+    if(previous){
+      previous.className='outgoing';
+      previous.alt='';
+      photo.after(previous);
+    }
+    photo.decode().catch(()=>{}).then(()=>{
+      if(request!==revision)return;
+      if(previous)gsap.to(previous,{clipPath:direction>0?'inset(0 100% 0 0)':'inset(0 0 0 100%)',ease:'power3.inOut',duration:.68,onComplete:()=>previous.remove()});
+      gsap.fromTo(photo,{scale:1.09,xPercent:direction*3},{scale:1,xPercent:0,duration:.85,ease:'power3.out',overwrite:'auto'});
+    });
+    gsap.fromTo('.story-copy > *',{y:14,opacity:0},{y:0,opacity:1,stagger:.05,duration:.38,ease:'power2.out',overwrite:'auto'});
   }
   const step=n=>{index=modulo(index+n,products.length);paintStory(n)};
   chapter.querySelectorAll('[data-story]').forEach(b=>b.onclick=()=>step(+b.dataset.story));
   chapter.querySelector('.story-try').onclick=()=>openStudio(products[index].id);
-  chapter.onkeydown=e=>{if(/^Arrow(Left|Right)$/.test(e.key)){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}};
+  chapter.onkeydown=e=>{
+    if(e.target===slider||e.altKey||e.metaKey)return;
+    if(/^Arrow(Left|Right)$/.test(e.key)){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}
+  };
+  // Keep the photograph swipe distinct from the two-sided comparison handle.
   let start;
-  photo.parentNode.onpointerdown=e=>{start=e;photo.parentNode.setPointerCapture(e.pointerId)};
-  photo.parentNode.onpointerup=e=>{
-    if(start&&Math.abs(e.clientX-start.clientX)>45)step(e.clientX>start.clientX?-1:1);
+  art.onpointerdown=e=>{
+    if(!e.isPrimary||e.button!==0||e.target.closest('button,input'))return;
+    start=e;art.setPointerCapture(e.pointerId);
+  };
+  art.onpointercancel=()=>start=null;
+  art.onpointerup=e=>{
+    if(!start||e.pointerId!==start.pointerId)return;
+    const dx=e.clientX-start.clientX,dy=e.clientY-start.clientY;
+    if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3)step(dx>0?-1:1);
     start=null;
   };
   document.addEventListener('store:language',()=>paintStory());
+  document.addEventListener('store:origin',e=>{
+    index=products.indexOf(e.detail);
+    paintStory(0);
+    chapter.tabIndex=-1;
+    chapter.focus({preventScroll:true});
+    chapter.scrollIntoView({behavior:'instant'});
+    try{history.pushState(null,'','#stories')}catch{}
+  });
   paintStory();
 })();

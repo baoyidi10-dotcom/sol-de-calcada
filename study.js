@@ -4,11 +4,9 @@
  const clamp=x=>Math.max(0,Math.min(1,x));
  const smooth=(a,b,t)=>{let x=clamp((t-a)/(b-a));return x*x*(3-2*x)};
  const mix=(a,b,t)=>a+(b-a)*t;
- const narrow=matchMedia('(max-width:760px)');
- const hero=$('#top');
  const artwork=new Image();
  artwork.src='assets/quadra-print.webp';
- function bindCut(video,isHero){
+ function bindCut(video){
    const parent=video.parentElement;
    const scene=document.createElement('div');
    scene.className='cut-scene';
@@ -33,43 +31,25 @@
    const q=s=>scene.querySelector(s);
    const silk=q('.cut-silk'), court=q('.court'), fret=q('.fret'), line=q('.cut-name i');
    const words=scene.querySelectorAll('.cut-name span');
-   let w,h,depth,side,cx,cy,raf=0;
+   let w,h,side,cx,cy,raf=0;
    function measure(){
      w=parent.clientWidth; h=parent.clientHeight;
      if(!w||!h)return;
-     const phone=isHero&&narrow.matches;
-     depth=isHero?$('.hero-copy').offsetHeight-parseFloat(getComputedStyle($('.hero-copy')).paddingTop):0;
-     scene.style.setProperty('--copy-depth',depth+'px');
-     if(phone){
-       const available=Math.max(140,h-depth-52);
-       side=Math.min(w*.73,available*.83);
-       cx=w*.50;cy=available*.53;
-     }else{
-       side=Math.min(w*.414,h*(isHero ? .66 : .69));
-       cx=w*.706;cy=h*(isHero ? .43 : .465);
-     }
+     side=Math.min(w*.414,h*.69);
+     cx=w*.706;cy=h*.465;
      silk.style.width=silk.style.height=side+'px';
      paint();
    }
    function paint(){
      const t=video.currentTime;
-     const enabled=!reduceMotion.matches && (!isHero||(hero.dataset.scarf==='quadra'&&video.classList.contains('visible')));
-     const active=enabled&&t>=4.35&&t<9.36&&artwork.naturalWidth>0;
-     if(isHero){
-       const push=t<3?1+.22*smooth(1.2,3,t):1+.7*smooth(3.24,4.37,t);
-       const progress=smooth(3.24,4.37,t);
-       video.style.transform=enabled&&t>1.2&&t<5?'translate('+progress*9+'%,'+(t<3?-5*smooth(1.2,3,t):progress*6)+'%) scale('+push+')':'';
-       hero.classList.toggle('print-frame',active);
-     }
+     const active=!reduceMotion.matches && t>=4.35&&t<9.36&&artwork.naturalWidth>0;
      scene.hidden=!active;
      if(!active||!side)return;
      const p=smooth(4.35,7.45,t), exit=smooth(8.55,9.36,t);
      // The lower-left elbow lands on the crease visible in the walking shot.
-     const phone=isHero&&narrow.matches;
-     if(isHero)scene.style.setProperty("--shade",1-.84*smooth(.52,1,p));
      const scale=Math.pow(Math.max(w*1.71,h*1.92)/side,1-p);
      const angle=-5*(1-p);
-     const x=mix(w*(phone ? .2 : .431),cx,p),y=mix(h*(phone ? .44 : .554),cy,p);
+     const x=mix(w*.431,cx,p),y=mix(h*.554,cy,p);
      silk.style.transform='translate('+x+'px,'+y+'px) rotate('+angle+'deg) scale('+scale+') translate('+mix(-27,-50,p)+'%,'+mix(-76,-50,p)+'%)';
      const drift=1-smooth(5.62,8.43,t);
      court.style.transform='translate('+drift*106+'px,'+drift*-45+'px)';
@@ -87,13 +67,12 @@
    }
    const observer=new ResizeObserver(measure);
    observer.observe(parent);
-   if(isHero)observer.observe($('.hero-main'));
    for(const event of ['playing','pause','seeked','ended','emptied'])video.addEventListener(event,render);
    reduceMotion.addEventListener('change',render);
    measure();render();
    return ()=>{cancelAnimationFrame(raf);observer.disconnect();reduceMotion.removeEventListener('change',render)};
  }
- bindCut(walk,true);
+ // The small, silent cover preview remains uncut. The full film carries the transition.
  let cleanup;
  new MutationObserver(()=>{
    cleanup?.();cleanup=null;
@@ -103,7 +82,7 @@
    const playing=!movie.paused;
    frame.className='film-stage';movie.before(frame);frame.append(movie);
    if(playing)movie.play().catch(()=>movie.focus());
-   cleanup=bindCut(movie,false);
+   cleanup=bindCut(movie);
  }).observe(panelInner,{childList:true});
 
  // Reveal the title from a clipped baseline at entry and on every story change.

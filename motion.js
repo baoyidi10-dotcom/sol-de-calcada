@@ -10,6 +10,9 @@
   const copyLayer = hero.querySelector('.hero-copy');
   const bridge = hero.querySelector('.interlude');
   const portrait = hero.querySelector('.transfer');
+  const postage = hero.querySelector('.postage');
+  const sample = postage.querySelector('.postal-print');
+  const imprint = postage.querySelector('.postage-credit');
   const signature = hero.querySelector('.court-trace');
   const sun = hero.querySelector('.passage-sun');
   const brand = bridge.querySelector('.brand-line');
@@ -19,7 +22,7 @@
   bead.setAttribute('fill','var(--gold)');
   bead.setAttribute('stroke','none');
   signature.append(bead);
-  const flight = window.gsap && window.MotionPathPlugin && gsap.to(bead,{paused:true,duration:1,ease:'none',motionPath:{path:signature.querySelector('path')}});
+  const flight = window.gsap && window.MotionPathPlugin && gsap.to(bead,{paused:true,duration:1,ease:'none',motionPath:{path:signature.querySelector('path'),resolution:100}});
   const space = matchMedia('(min-height: 550px)');
   const clamp = n => Math.min(1, Math.max(0, n));
   const ramp = (a,b,n) => {
@@ -32,7 +35,10 @@
     const item = products[selected];
     const img = portrait.querySelector('img');
     if (img.getAttribute('src') !== asset(item.id,'city')) img.src = asset(item.id,'city');
-    city.textContent = cycleText(item.place + ' — Guangzhou');
+    city.textContent = cycleText(placeName(item) + ' — Guangzhou');
+    sample.style.cssText=fabricStyle(item.id);
+    imprint.firstElementChild.textContent=item.name;
+    imprint.lastElementChild.textContent=ordinal(selected);
   }
   updateLook();
   document.addEventListener('store:look', updateLook);
@@ -42,7 +48,7 @@
   let frame, metrics, last, enabled;
   // Give the typographic interlude its own distance. The native scroll position,
   // the Looks anchor, and the track arriving from below all share the same end.
-  const travelLength = () => Math.round(hero.offsetHeight * 1.85);
+  const travelLength = () => Math.round(hero.offsetHeight * 1.83);
   function syncFilmPause(pause) {
     if (pastFilm === pause) return;
     pastFilm = pause;
@@ -53,7 +59,7 @@
     passage.classList.toggle('moving', enabled);
     last = -1;
     if (!enabled) {
-      for (const el of [photo,copyLayer,walkControl,gallery]) el.removeAttribute('style');
+      for (const el of [photo,copyLayer,gallery]) el.removeAttribute('style');
       progress.style.removeProperty('opacity');
       hero.classList.remove('departing','departed');
       syncFilmPause(false);
@@ -89,24 +95,34 @@
     // An anchor jump or fast fling can skip the end of the interlude.
     // A child with explicit visibility can still paint over a hidden parent.
     bridge.style.visibility = p>0 && p<.815 ? 'visible' : 'hidden';
-    if (p===1) return;
+    postage.style.visibility=p>.24&&p<.61?'inherit':'hidden';
+    if (p===1) {photo.style.opacity=0;return;}
 
     const fade = ramp(0,.22,p);
-    const shrink = ramp(.025,.42,p);
-    const swap = ramp(.412,.575,p);
+    const shrink = ramp(.025,.32,p);
+    const swap = ramp(.484,.612,p);
     const release = ramp(.645,.815,p);
     const top = (height-h)/2;
     const offset = top + (y - top) * ramp(.55,.73,p);
-    copyLayer.style.opacity = walkControl.style.opacity = 1-fade;
+    copyLayer.style.opacity = 1-fade;
     progress.style.opacity = fade ? 0 : '';
     copyLayer.style.transform = 'translateY('+(-34*fade)+'px)';
-    photo.style.clipPath = p===0 ? 'none' : 'inset('+top*shrink+'px '+edge*shrink+'px)';
-    // Fade through burgundy so that two different faces never overlap.
-    photo.style.opacity = 1-ramp(.29,.412,p);
+    photo.style.setProperty('--drift',shrink);
+    const fold=ramp(.284,.362,p);
+    photo.style.clipPath = p===0 ? 'none' : 'inset('+(top*shrink+.5*h*fold)+'px '+(edge*shrink+.5*metrics.w*fold)+'px)';
+    // The same cloth bridges the two locations. Let the cover uncover
+    // the perforated print, hold for a beat, then bring in the portrait.
+    photo.style.opacity = p<.363 ? 1 : 0;
+    const send = ramp(.244,.387,p);
+    const cut = ramp(.245,.341,p);
+    const receive = ramp(.47,.60,p);
+    postage.style.clipPath=cut===1?'none':'inset('+(100-cut*100)+'% 0 0 0)';
+    postage.style.transform='translateY('+((1-send)*17-receive*5)+'%) rotate('+(-13+send*6+receive*9)+'deg) scale('+(.76+.24*send-.17*receive)+')';
     bridge.style.opacity = 1-release;
     brand.style.transform = 'translate3d('+((.54-p)*47)+'vw,0,0)';
     city.style.transform = 'translate3d('+((p-.62)*36)+'vw,0,0)';
-    portrait.style.opacity = swap*(1-ramp(.91,.99,p));
+    portrait.style.opacity = 1-ramp(.91,.99,p);
+    portrait.style.clipPath=swap===1?'none':'inset('+(100-swap*100)+'% 0 0 0)';
     portrait.style.transform = 'translateY('+offset+'px) scale('+(1+.07*(1-swap))+')';
     const line = ramp(.14,.71,p);
     signature.style.strokeDashoffset = 1-line;
@@ -205,7 +221,7 @@
       el.style.setProperty('--lean',Math.sign(distance)*spread+'%');
     });
     names.querySelector('h3').textContent = item.name;
-    names.querySelector('p').textContent = item.place+' · '+sizeText(item,initialSize(item));
+    names.querySelector('p').textContent = placeName(item)+' · '+sizeText(item,initialSize(item));
     rail.querySelector('output').textContent = ordinal(active)+' / '+ordinal(items.length-1);
     fitting.setAttribute('aria-label',t('try')+' · '+item.name);
     if (swing && !reduceMotion.matches) {
@@ -268,7 +284,7 @@
     const scene = document.createElement('div');
     scene.className = 'detail-photo showcase';
     scene.setAttribute('role','img');
-    scene.setAttribute('aria-label',image.alt);
+    scene.setAttribute('aria-label',currentProduct.name+' · '+t('flat'));
     const button = rod.children[i];
     const stand = document.createElement('div');
     stand.className = 'show-piece' + (button.classList.contains('long')?' long':'');
@@ -300,7 +316,8 @@
     if (btn.dataset.step) {
       select(active+Number(btn.dataset.step));
       centerItem(true);
-    } else if (btn===fitting) openStudio(items[active].id);
+    } else if (btn.dataset.action==='rail-print') bringForward(false);
+    else if (btn===fitting) openStudio(items[active].id);
     else if (btn.matches('.hanger')) {
       select(+btn.dataset.index);
       bringForward(false);
@@ -324,6 +341,10 @@
   });
   small.addEventListener('change',()=>{choice=undefined;setMode(small.matches?'grid':'rail')});
   document.addEventListener('store:catalog',makeRail);
+  document.addEventListener('store:look',()=>{
+    const i=items.indexOf(products[selected]);
+    if(i!==-1){select(i,false);centerItem(false)}
+  });
   makeRail();
   modes.hidden = false;
 })();

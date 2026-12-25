@@ -1,11 +1,4 @@
-.masthead .mast-nav{white-space:nowrap;gap:clamp(12px,1.75vw,32px)}
-.memoir-link{display:inline-flex;align-items:center;min-height:44px}
 .memoir-link svg,.open-letter svg{width:21px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linejoin:round}
-.memoir-link svg{display:none}
-.gift-dedication{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:clamp(24px,4vw,58px);padding-top:24px;border-top:1px solid var(--soft-rule);font-size:.92rem}
-.gift-dedication strong{font:400 clamp(1.7rem,3vw,3.5rem)/1.1 var(--display);letter-spacing:-.024em;text-align:center;text-wrap:balance}
-.gift-dedication>span:last-child{white-space:nowrap;border-bottom:1px solid;padding-bottom:4px}
-.gift-dedication:hover>span:last-child{color:var(--terracotta)}
 #our-story{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));position:relative;isolation:isolate;overflow:clip;background:var(--page,var(--cream));color:var(--ink);transition:background-color .55s}
 .memoir-page{display:flex;flex-direction:column;justify-content:space-between;gap:44px;padding:var(--gutter);min-height:clamp(560px,58vw,900px)}
 .memoir-kicker,.memoir-tools,.memory-nav,.open-letter,.letter-bar{display:flex;align-items:center;justify-content:space-between;gap:14px}
@@ -45,12 +38,9 @@
 .letter-paper footer button{border-bottom:1px solid;padding:9px 0}
 .letter-paper footer img{height:auto}
 @media(max-width:1050px){
-  .mast-nav .nav-wide{display:none}
   .memoir-page{padding-inline:4vw 5vw}
 }
 @media(max-width:860px){
-  .mast-nav a[href="#looks"]{display:none}
-  .gift-dedication{flex-direction:column;gap:12px;text-align:center}
   .memoir-tools,.memory-nav{gap:7px}
   .open-letter{padding:0 12px;font-size:.84rem}
 }
@@ -69,19 +59,7 @@
   .endnote{grid-row:2;grid-column:1/-1;text-align:left}
   .letter-paper{padding-inline:7%}
 }
-@media(max-width:600px){
-  .masthead .mast-nav{gap:7px}
-  .memoir-link span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
-  .memoir-link svg{display:block;width:18px}
-  .memoir-link{justify-content:center;min-width:24px}
-}
-@media(max-width:420px){
-  .masthead .mast-nav{gap:5px;font-size:clamp(.63rem,2.74vw,.75rem)}
-  .masthead .brand img{width:18vw}
-  .masthead{padding-inline:2vw}
-}
 @media(max-width:359px){
-  .masthead .mast-nav{gap:3px;font-size:.6rem}
   .open-letter{gap:6px;padding:0 11px}
 }
 @media(prefers-reduced-motion:reduce){

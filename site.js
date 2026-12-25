@@ -9,10 +9,9 @@ const markets = {
   china: {currency:'CNY', sampleShipping:30, samplePrices:{summer:260,winter:360}},
   brazil: {currency:'BRL', sampleShipping:25, samplePrices:{summer:195,winter:270}}
 };
-// Replace these two files and adjust the close-up cue when the final cut arrives.
+// Replace the master, poster and the small cover-film.mp4 teaser together.
 const campaign = {src:'assets/quadra-walk.mp4',poster:'assets/quadra-poster.jpg',detail:3.35};
 const walk = document.querySelector('#walk');
-const walkControl = document.querySelector('#walk-control');
 function loadState(key, fallback) {
   try { return JSON.parse(localStorage.getItem('sol-private-' + key)) ?? fallback; }
   catch { return fallback; }
@@ -49,7 +48,7 @@ function validCartLine(line) {
 const requestedLang = new URLSearchParams(location.search).get('lang');
 const savedLang = loadState('language', 'en');
 let lang = Object.hasOwn(languages, requestedLang) ? requestedLang : savedLang;
-if (!Object.hasOwn(languages, lang)) lang = 'zh';
+if (!Object.hasOwn(languages, lang)) lang = 'en';
 const savedCart = loadState('cart', []);
 let cart = Array.isArray(savedCart) ? savedCart.filter(validCartLine) : [];
 let market = loadState('market', '');
@@ -64,7 +63,7 @@ let view = '';
 let currentProduct = null;
 let currentSize = '';
 let productView = 'worn';
-let justAdded = false;
+let bagNotice = '';
 let order = null;
 let inFrame = false;
 let pastFilm = false;
@@ -100,14 +99,37 @@ function ordinal(index) {
 function renderRing() {
   track.innerHTML = products.map((product, index) =>
     `<button class="ring-card" type="button" data-ring="${index}">
-      <img src="${asset(product.id,"city")}" alt="" decoding="async" width="375" height="480">
+      <img ${index===0?'src':'data-src'}="${asset(product.id,"city")}" alt="" decoding="async" width="375" height="480">
     </button>`).join('');
+  // Stage the remaining fashion portraits once the visitor moves into the
+  // runway. The centre portrait is already in the transition above it.
+  function loadLooks() {
+    track.querySelectorAll('img[data-src]').forEach(img=>{
+      img.src=img.dataset.src;
+      img.removeAttribute('data-src');
+    });
+    approaching.disconnect();
+  }
+  const approaching=new IntersectionObserver(([entry])=>{
+    if(entry.isIntersecting)loadLooks();
+  },{rootMargin:'260px 0px'});
+  approaching.observe(track.parentElement);
+  track.parentElement.addEventListener('focusin',loadLooks,{once:true});
   picker.innerHTML = products.map((product, index) =>
     `<button type="button" data-pick="${index}" aria-label="${product.name}"></button>`).join('');
 }
 function syncRing(released=false) {
+  // A reverse scroll must land on the same scarf as the portrait and stamp.
+  const chosen=products[selected];
+  if(chosen!==currentHero()){
+    heroSeason=chosen.season;
+    heroPicks[heroSeason]=chosen.id;
+    renderHero();
+    document.dispatchEvent(new CustomEvent('store:featured',{detail:chosen}));
+  }
   document.dispatchEvent(new Event('store:look'));
   glideTo(ringStep,released);
+  picker.style.setProperty('--pos',selected);
   track.querySelectorAll('[data-ring]').forEach((button, index) => {
     button.setAttribute('aria-current', String(index === selected));
     button.setAttribute('aria-label', index === selected ? t('try') + ' · ' + products[index].name : products[index].name);
@@ -117,7 +139,12 @@ function syncRing(released=false) {
     button.setAttribute('aria-pressed', String(index === selected)));
   document.querySelector('#look-count').textContent = ordinal(selected) + ' / ' + String(products.length).padStart(2,'0');
   document.querySelector('#look-name').textContent = products[selected].name;
-  document.querySelector('#look-place').textContent = products[selected].place;
+  document.querySelector('#look-place').textContent = placeName(products[selected]);
+  const detail=document.querySelector('.swatch-detail');
+  const swatch=detail.querySelector('i');
+  swatch.dataset.print=products[selected].id;
+  if(typeof fabricStyle==='function')swatch.style.cssText=fabricStyle(products[selected].id);
+  detail.setAttribute('aria-label',t('heroDetail')+' · '+products[selected].name);
 }
 function moveRing(index, scroll = true) {
   const distance = modulo(index - selected + products.length / 2, products.length) - products.length / 2;
@@ -143,9 +170,9 @@ function renderCatalog() {
         ${boardPhoto(product)}
         <img class="worn-preview" src="${wornPhoto(product)}" alt="" loading="lazy" width="640" height="760">
       </button>
-      <h3>${product.name}</h3><p>${product.place}</p>
+      <h3>${product.name}</h3><p>${placeName(product)}</p>
       <div class="product-actions"><button type="button" data-detail="${product.id}">${t('product')}</button>
-      <button type="button" data-fit="${product.id}">${t('try')} ↗</button></div>
+      <button type="button" data-fit="${product.id}">${t('try')} ${glyph('ne')}</button></div>
     </article>`).join('');
   document.dispatchEvent(new Event('store:catalog'));
   document.querySelectorAll('[data-filter]').forEach(button =>
@@ -154,34 +181,56 @@ function renderCatalog() {
 function currentHero() {
   return findProduct(heroPicks[heroSeason]);
 }
-function renderHero() {
+function renderHero(direction=0) {
   const product = currentHero();
   const hero = document.querySelector('#top');
-  hero.dataset.season = heroSeason;
-  document.querySelector('#hero-title').textContent = product.name;
-  document.querySelector('.hero-desc').textContent = product.id === 'quadra' ? t('heroBody') : product.description[languages[lang].index];
-  document.querySelector('#hero-name').textContent = product.name;
-  document.querySelector('#hero-place').textContent = product.place;
-  const portrait = hero.querySelector('.hero-image img');
-  hero.dataset.scarf = product.id;
-  const source = product.id === 'quadra' ? campaign.poster : asset(product.id,'city');
-  if (portrait.getAttribute('src') !== source) portrait.src = source;
-  portrait.alt = product.id === 'quadra' ? t('heroAlt') : t('modelIn') + ' ' + product.name;
-  hero.querySelector('[data-action="film"]').hidden = product.id !== 'quadra' || !!walk.error;
+  const previous=hero.dataset.scarf;
+  hero.dataset.season=heroSeason;
+  const title=document.getElementById('hero-title');
+  title.innerHTML=titleType(product);
+  hero.querySelector('.hero-desc').textContent=product.id==='quadra'?t('heroBody'):product.description[languages[lang].index];
+  document.getElementById('hero-name').textContent=product.name;
+  document.getElementById('hero-place').textContent=placeName(product);
+  setPlate(product,previous,direction);
+  const hasFilm=product.id==='quadra';
+  hero.querySelector('[data-action="film"]').hidden=!hasFilm;
+  hero.querySelector('.hero-view').hidden=hasFilm;
+  const stamp=hero.querySelector('.post-office');
+  stamp.title=t('storyTitle')+' · '+placeName(product);
+  stamp.setAttribute('aria-label',t('storyTitle')+' · '+plates[product.id].stamp+' Brasil');
   syncWalk();
   hero.querySelectorAll('[data-hero-season]').forEach(button =>
     button.setAttribute('aria-pressed',String(button.dataset.heroSeason === heroSeason)));
-  document.querySelector('#hero-scarves').innerHTML = products.filter(item => item.season === heroSeason)
-    .map(item => `<button type="button" title="${item.name}" data-hero-look="${item.id}" aria-pressed="${item.id === product.id}">
-       <img src="${asset(item.id,'print')}" alt="" width="30" height="30"><span class="screen-reader">${item.name}</span>
-     </button>`).join('');
+  const bar=document.querySelector('#hero-scarves');
+  if(bar.dataset.season!==heroSeason){
+    bar.dataset.season=heroSeason;
+    bar.replaceChildren(...products.filter(item=>item.season===heroSeason).map(item=>{
+      const button=document.createElement('button');
+      button.type='button';
+      button.dataset.heroLook=item.id;
+      button.title=item.name;
+      button.setAttribute('aria-label',item.name);
+      const art=document.createElement('i');
+      art.setAttribute('aria-hidden','true');
+      art.className='sample-fabric';
+      art.dataset.print=item.id;
+      if(typeof fabricStyle==='function')art.style.cssText=fabricStyle(item.id);
+      else art.style.backgroundImage='url('+asset(item.id,'print')+')';
+      button.append(art);
+      return button;
+    }));
+  }
+  bar.querySelectorAll('button').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.heroLook===product.id)));
 }
-function switchHero(season,id) {
-  heroSeason = season;
-  if (id) heroPicks[season] = id;
-  renderHero();
-  moveRing(products.indexOf(currentHero()),false);
-  if (id) document.querySelector(`[data-hero-look="${id}"]`).focus({preventScroll:true});
+function switchHero(season,id,direction) {
+  if(season===heroSeason && (!id||currentHero().id===id))return;
+  const previous=products.indexOf(currentHero());
+  heroSeason=season;
+  if(id)heroPicks[season]=id;
+  const index=products.indexOf(currentHero());
+  renderHero(direction||Math.sign(index-previous));
+  moveRing(index,true);
+  document.dispatchEvent(new CustomEvent('store:featured',{detail:currentHero()}));
 }
 function changeLanguage(value) {
   lang = value;
@@ -200,16 +249,18 @@ function translatePage() {
   document.querySelectorAll('[data-alt]').forEach(node => { node.alt = t(node.dataset.alt); });
   renderCatalog();
   renderHero();
+  updateCart();
   syncRing();
   document.dispatchEvent(new Event('store:language'));
 }
 function panelHeader(title, extra = '') {
   return `<header class="dialog-top"><h2 class="panel-heading" id="panel-title" tabindex="-1">${title}</h2>${extra}
-    <button class="close" type="button" data-action="close" aria-label="${t('close')}">×</button></header>`;
+    <button class="close" type="button" data-action="close" aria-label="${t('close')}">${glyph('close')}</button></header>`;
 }
 function panelShow(next) {
   walk.pause();
   view = next;
+  panel.dataset.view=next;
   if (!panel.open) {
     focusReturn = document.activeElement;
     panel.showModal();
@@ -234,7 +285,7 @@ function openProduct(id, showWorn, keepStyle = false, choice, initialView) {
     currentSize = choice || initialSize(currentProduct);
     productView = initialView || (showWorn ? (currentSize==='small'?'bag':'worn') : 'flat');
   }
-  justAdded = false;
+
   panelShow('product');
 }
 function renderProduct() {
@@ -246,18 +297,21 @@ function renderProduct() {
   ];
   const [,label,photo] = views.find(([option]) => option === productView);
   const switcher = `<div class="product-switch">
-    <button type="button" data-cycle="-1" aria-label="${t('previous')}">←</button>
-    <button type="button" data-cycle="1" aria-label="${t('next')}">→</button>
+    <button type="button" data-cycle="-1" aria-label="${t('previous')}">${glyph('left')}</button>
+    <button type="button" data-cycle="1" aria-label="${t('next')}">${glyph('right')}</button>
   </div>`;
   panelInner.innerHTML = panelHeader(product.name, switcher) + `<div class="dialog-body detail-grid">
-    <div>
+    <div class="study-board">
+      <button class="inspect-print" type="button" aria-label="${t('enlarge')} · ${product.name}" aria-haspopup="dialog">
+        ${productView==='flat'?boardPhoto(product,true):`<img class="detail-photo" src="${photo}" alt="${product.name} · ${t(label)}">`}
+        <span class="magnifier">${glyph('eye')}</span>
+      </button>
       <div class="tab-list" role="group" aria-label="${t('product')}">
         ${views.map(([option, caption]) => `<button type="button" data-display="${option}" aria-pressed="${option === productView}">${t(caption)}</button>`).join('')}
       </div>
-      ${productView==='flat'?boardPhoto(product,true):`<img class="detail-photo" src="${photo}" alt="${product.name} · ${t(label)}">`}
     </div>
     <div class="detail-info">
-      <p class="eyebrow">${product.place} · ${t(product.season)}</p>
+      <p class="eyebrow">${placeName(product)} · ${t(product.season)}</p>
       <p>${product.description[languages[lang].index]}</p>
       ${product.id === 'frevo' ? `<p class="note">${t('frevoNote')}</p>` : ''}
       <fieldset class="choice-group"><legend>${t('size')}</legend>
@@ -268,36 +322,38 @@ function renderProduct() {
       </fieldset>
       <fieldset class="choice-group"><legend>${t('otherScarves')}</legend>
         <div class="scarf-tiles">${products.filter(item => item.season === product.season).map(item =>
-          `<button type="button" class="scarf-tile" data-fit="${item.id}" aria-label="${item.name}" aria-pressed="${item.id === product.id}">
+          `<button type="button" class="scarf-tile" title="${item.name}" data-fit="${item.id}" aria-label="${item.name}" aria-pressed="${item.id === product.id}">
             <i aria-hidden="true" style="${fabricStyle(item.id)}"></i></button>`).join('')}</div>
       </fieldset>
-      <button class="studio-entry" data-atelier="${product.id}" type="button">${t('studio')} <span>↗</span></button>
-      <p class="note">${t('fitNote')}</p>
-      <button type="button" class="action outline" data-wear-from="${product.id}">${t('wearTitle')}</button>
-      <button type="button" class="action dark" data-action="add">${t('add')} <span aria-hidden="true">＋</span></button>
-      <p class="status" id="add-status" role="status">${justAdded ? t('added') : ''}</p>
-      <button type="button" class="action outline" data-action="bag" ${justAdded ? '' : 'hidden'}>${t('viewBag')}</button>
+      <div class="detail-links">
+        <button type="button" class="print-text" data-wear-from="${product.id}">${t('wearTitle')}</button>
+        <button class="print-text" data-atelier="${product.id}" type="button">${t('studio')} ${glyph('ne')}</button>
+      </div>
+      <p class="note">${t('fitNote')}${product.season==='summer'&&productView!=='flat' ? ' '+t(productView==='bag'?'bagShown':'largeShown'):''}</p>
+      <button type="button" class="action dark" data-action="add">${t('add')} ${glyph('plus')}</button>
     </div>
   </div>`;
   document.dispatchEvent(new Event('store:product'));
 }
 function updateCart() {
   saveState('cart', cart);
-  document.querySelector('#bag-count').textContent = cart.reduce((sum,line) => sum + line.quantity,0);
+  const countNode=document.getElementById('bag-count');
+  const count=cart.reduce((sum,line) => sum+line.quantity,0);
+  countNode.textContent=count;
+  countNode.closest('button').setAttribute('aria-label',t('bag')+' '+count);
 }
 function addProduct() {
   addToCart({id:currentProduct.id, size:currentSize});
-  justAdded = true;
-  document.querySelector('#add-status').textContent = t('added');
-  panelInner.querySelector('[data-action=bag]').hidden = false;
 }
 function addToCart(selection) {
   const signature = JSON.stringify(selection.picks);
   const line = cart.find(item => item.id === selection.id && item.size === selection.size &&
     JSON.stringify(item.picks) === signature);
+  bagNotice = line?.quantity===9?'fullBag':'added';
   if (!line) cart.push({...selection, quantity:1});
   else if (line.quantity < 9) line.quantity++;
   updateCart();
+  panelShow('bag');
 }
 function money(amount, country) {
   return new Intl.NumberFormat(languages[lang].locale, {
@@ -314,16 +370,17 @@ function subtotal(country) {
 function renderLine(line, index, checkout) {
   const kit = findKit(line.id);
   const name = kit ? t(kit.title) : findProduct(line.id).name;
-  const photo = kit ? giftBoxVisual(giftBoxKey(kit),'cart-photo',line.picks) : `<img class="cart-photo" src="${asset(line.id,'small')}" alt="">`;
+  const photo = kit ? giftBoxVisual(giftBoxKey(kit),'cart-photo',line.picks) : `<span class="cart-photo cart-print" style="${fabricStyle(line.id)}" aria-hidden="true"></span>`;
+  const notation=pick=>copy[pick.size+'Label']?t(pick.size+'Label')+' · '+sizeText(findProduct(pick.id),pick.size):t(pick.size);
   const details = kit ? line.picks.map(pick =>
-    `<span>${findProduct(pick.id).name} · ${t(pick.size)}</span>`).join('') : `<span>${t(line.size)}</span>`;
+    `<span>${findProduct(pick.id).name} · ${notation(pick)}</span>`).join('') : `<span>${notation(line)}</span>`;
   return `<div class="cart-line">
   ${photo}
   <div class="cart-name"><strong>${name}</strong>${details}</div>
   <div class="cart-qty">${checkout ? `× ${line.quantity}` :
-  `<button type="button" data-line="${index}" data-qty="-1" aria-label="${t('decrease')} · ${name}" ${line.quantity === 1 ? 'disabled' : ''}>−</button>
+  `<button type="button" data-line="${index}" data-qty="-1" aria-label="${t('decrease')} · ${name}" ${line.quantity === 1 ? 'disabled' : ''}>${glyph('minus')}</button>
   <span>${line.quantity}</span>
-  <button type="button" data-line="${index}" data-qty="1" aria-label="${t('increase')} · ${name}" ${line.quantity === 9 ? 'disabled' : ''}>＋</button>`}</div>
+  <button type="button" data-line="${index}" data-qty="1" aria-label="${t('increase')} · ${name}" ${line.quantity === 9 ? 'disabled' : ''}>${glyph('plus')}</button>`}</div>
   ${checkout ? '' : `<button type="button" class="remove" data-line="${index}" data-remove aria-label="${t('remove')} · ${name}">${t('remove')}</button>`}
   </div>`;
 }
@@ -333,13 +390,16 @@ function renderCart() {
   const supported = Object.hasOwn(markets, market);
   if (isCheckout && !supported) view = 'bag';
   panelInner.innerHTML = panelHeader(t(view)) + `<div class="dialog-body cart-body ${cart.length ? 'has-lines' : ''}">${cart.length ?
-    `<div class="cart-lines">${cart.map((line,index) => renderLine(line,index,isCheckout)).join('')}</div>
+    `<div class="cart-lines">
+    ${bagNotice?`<p class="cart-notice" role="status">${glyph(bagNotice==='added'?'check':'minus')}${t(bagNotice)}</p>`:''}
+    ${cart.map((line,index) => renderLine(line,index,isCheckout)).join('')}</div>
     <div class="cart-summary">
       <fieldset class="choice-group destinations"><legend>${t('country')}</legend>
         ${['china','brazil','other'].map(country => `<label class="choice-tile">
         <input type="radio" name="destination" value="${country}" ${market===country?'checked':''}><span>${t(country)}</span></label>`).join('')}
       </fieldset>
       ${market === 'other' ? `<p class="note" role="status">${t('unavailable')}</p>` : ''}
+      ${market===''?`<p class="note">${t('testMode')}</p>`:''}
       ${supported ? `<p class="note">${t('pricesPending')}</p>
         <div class="price-row"><span>${t('subtotal')}</span><span>${money(subtotal(market),market)}</span></div>
         <div class="price-row"><span>${t('shipping')}</span><span>${money(markets[market].sampleShipping,market)}</span></div>
@@ -347,8 +407,10 @@ function renderCart() {
       ${isCheckout ? `<div class="test-details"><strong>${t('testAddressLabel')}</strong><span>${t(market === 'china' ? 'addressCN' : 'addressBR')}</span><span>${t('testPayment')}</span></div>
         <button type="button" class="action dark" data-action="order">${t('placeOrder')}</button>
         <button type="button" class="action outline" data-action="bag">${t('viewBag')}</button>`
-      : `<button type="button" class="action dark" data-action="checkout" ${supported ? '' : 'disabled'}>${t('checkout')} ↗</button>`}
-    </div>` : `<p>${t('empty')}</p><button type="button" class="action dark" data-action="browse">${t('continueShopping')}</button>`}</div>`;
+      : `<button type="button" class="action dark" data-action="checkout" ${supported ? '' : 'disabled'}>${t('checkout')} ${glyph('ne')}</button>`}
+    </div>` : `<div class="empty-bag"><span class="empty-scarves">${[0,1,2].map(i=>`<i style="${fabricStyle(products[i].id)}"></i>`).join('')}</span>
+        <p>${t('empty')}</p><button type="button" class="action dark" data-action="browse">${t('continueShopping')} ${glyph('ne')}</button></div>`}</div>`;
+  bagNotice='';
 }
 function placeOrder() {
   if (view !== 'checkout' || !cart.length || !Object.hasOwn(markets, market)) return;
@@ -364,20 +426,16 @@ function renderOrder() {
       <p>${t(order.country)}</p>
       <div class="price-row total"><span>${t('total')}</span><span>${money(order.total,order.country)}</span></div>
       <p class="note">${t('orderNote')}</p>
-      <button type="button" class="action dark" data-action="browse">${t('finished')} ↗</button>
+      <button type="button" class="action dark" data-action="browse">${t('finished')} ${glyph('ne')}</button>
     </div></div>`;
 }
-function walkUI() {
-  const playing = !walk.paused && !walk.ended;
-  walk.hidden = currentHero().id !== "quadra";
-  walkControl.hidden = currentHero().id !== 'quadra' || !!walk.error;
-  walkControl.textContent = playing ? 'Ⅱ' : walk.ended ? '↻' : '▶';
-  walkControl.title = t(playing ? 'pause' : walk.ended ? 'replay' : 'play') + ' · Sol de Quadra';
-  walkControl.setAttribute('aria-label',walkControl.title);
-  if (walk.ended || walkControl.hidden) walk.classList.remove('visible');
+function walkUI(){
+  const canShow=currentHero().id==='quadra'&&!walk.error;
+  walk.hidden=!canShow;
+  if(!canShow||walk.ended)walk.classList.remove('visible');
 }
 function startWalk() {
-  if (!walk.hasAttribute('src')) walk.src = campaign.src;
+  if (!walk.hasAttribute('src')) walk.src = 'assets/cover-film.mp4';
   walk.muted = true;
   walk.play().catch(walkUI);
 }
@@ -385,8 +443,8 @@ function syncWalk() {
   if (currentHero().id !== 'quadra') {
     walk.pause();
     if (walk.currentTime) walk.currentTime = 0;
-  } else if (!inFrame || pastFilm || document.hidden || panel.open || document.getElementById('studio').open || !autoWalk) walk.pause();
-  else if (walk.paused && !walk.ended) startWalk();
+  } else if (!inFrame || pastFilm || document.hidden || panel.open || document.querySelector('dialog[open]') || !autoWalk) walk.pause();
+  else if (walk.paused && !walk.ended && !walk.error) startWalk();
   walkUI();
 }
 walk.addEventListener('playing', () => {
@@ -395,12 +453,7 @@ walk.addEventListener('playing', () => {
 });
 walk.addEventListener('pause',walkUI);
 walk.addEventListener('ended',()=>{autoWalk=false;walkUI()});
-walk.addEventListener('error',()=>{document.querySelector('[data-action=film]').hidden=true;walkUI()});
-walkControl.onclick = () => {
-  autoWalk = walk.paused;
-  if (autoWalk) startWalk();
-  else walk.pause();
-};
+walk.addEventListener('error',walkUI);
 new IntersectionObserver(([entry]) => {
   inFrame = entry.intersectionRatio >= .25;
   syncWalk();
@@ -440,7 +493,7 @@ function renderFilm() {
   };
   player.onerror = () => {
     cue.hidden = true;
-    panelInner.querySelector('.film-note').textContent = t('unavailable');
+    panelInner.querySelector('.film-note').textContent = t('filmUnavailable');
   };
   player.play().catch(()=>player.focus());
 }
@@ -461,13 +514,18 @@ function openFilm() {
 
 const progress = document.querySelector('.walk-progress');
 walk.addEventListener('timeupdate', () => {
-  progress.style.transform = 'scaleX(' + (walk.currentTime / walk.duration || 0) + ')';
+  const end = Math.min(4.75,walk.duration);
+  progress.style.transform = 'scaleX(' + Math.min(1,walk.currentTime / end || 0) + ')';
+  if (autoWalk && walk.currentTime>=end) {
+    autoWalk=false;
+    walk.pause();
+  }
 });
 const gallery = document.querySelector('.looks');
 let stopJourney;
 function enterLooks() {
   stopJourney?.();
-  moveRing(products.indexOf(currentHero()),false);
+  moveRing(products.indexOf(currentHero()),true);
   stage.focus({preventScroll:true});
   const distance=gallery.getBoundingClientRect().top;
   if(!window.gsap||reduceMotion.matches||!gallery.closest('.moving')||distance<150){
@@ -488,13 +546,15 @@ function enterLooks() {
   }
   reduceMotion.addEventListener('change',stopJourney,{signal:gesture.signal});
 }
-document.querySelectorAll('a[href="#looks"]').forEach(link => link.addEventListener('click',event=>{
+document.querySelectorAll('main a[href="#looks"]').forEach(link => link.addEventListener('click',event=>{
   if (event.metaKey || event.ctrlKey || event.shiftKey) return;
   event.preventDefault();
   enterLooks();
 }));
 const actions = {
   film:openFilm,
+  print:()=>openProduct(currentHero().id,false),
+  origin:()=>document.dispatchEvent(new CustomEvent('store:origin',{detail:currentHero()})),
   'film-looks':() => {
     focusReturn = stage;
     panel.close();
@@ -502,6 +562,7 @@ const actions = {
   },
   studio:() => openStudio(products[selected].id),
   'hero-fit':() => openStudio(currentHero().id),
+  'ring-print':() => openProduct(products[selected].id,false),
   'ring-fit':() => openStudio(products[selected].id),
   close:() => panel.close(),
   add:addProduct,
@@ -520,6 +581,10 @@ document.addEventListener('click', event => {
   const {action, fit, detail, ring, pick, filter, display, line, qty} = control.dataset;
   if (action && Object.hasOwn(actions, action)) actions[action]();
   else if (fit && control.closest('#catalog')) openStudio(fit);
+  else if (fit && control.classList.contains('scarf-tile')){
+    openProduct(fit,productView!=='flat',true);
+    panelInner.querySelector('.scarf-tile[aria-pressed=true]').focus({preventScroll:true});
+  }
   else if (fit || detail) openProduct(fit || detail, Boolean(fit));
   else if (ring !== undefined && performance.now() > suppressClickUntil) {
     const index = Number(ring);
@@ -527,6 +592,10 @@ document.addEventListener('click', event => {
       moveRing(index, false);
       openStudio(products[index].id);
     } else moveRing(index);
+  } else if (control.dataset.cover) {
+    const step=Number(control.dataset.cover);
+    const product=products[modulo(products.indexOf(currentHero())+step,products.length)];
+    switchHero(product.season,product.id,step);
   } else if (control.dataset.heroSeason) switchHero(control.dataset.heroSeason);
   else if (control.dataset.heroLook) switchHero(heroSeason,control.dataset.heroLook);
   else if (pick !== undefined) moveRing(Number(pick));
@@ -535,6 +604,7 @@ document.addEventListener('click', event => {
     renderCatalog();
   } else if (display) {
     productView = display;
+    // An image is a reference. Only an explicit size choice changes the order.
     renderProduct();
     panelInner.querySelector(`[data-display="${display}"]`).focus({preventScroll:true});
   } else if (line !== undefined && cart[line]) {
@@ -552,7 +622,7 @@ document.addEventListener('change', event => {
   if (id === 'language') changeLanguage(value);
   if (event.target.name === 'size' && event.target.checked) {
     currentSize = value;
-    if (currentProduct.season==='summer' && ['bag','worn'].includes(productView)) {
+    if (currentProduct.season==='summer' && ['bag','worn','hair'].includes(productView)) {
       productView=value==='small'?'bag':'worn';
       renderProduct();
       panelInner.querySelector('input[name=size]:checked').focus({preventScroll:true});
@@ -571,7 +641,7 @@ panel.addEventListener('close', () => {
   stopFilm();
   view = '';
   syncWalk();
-  if (focusReturn?.isConnected) focusReturn.focus({preventScroll:true});
+  if (focusReturn?.isConnected&&!document.querySelector('dialog[open]')) focusReturn.focus({preventScroll:true});
 });
 panel.addEventListener('click', event => {
   if (event.target === panel) {

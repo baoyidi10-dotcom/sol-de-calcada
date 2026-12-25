@@ -144,6 +144,8 @@
   const play=q('.sound-play'),seek=q('.seek'),mute=q('.sound-mute'),volume=q('.level');
   const time=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
   const fill=r=>r.style.setProperty('--filled',100*r.value/r.max+'%');
+  const miniSeek=document.querySelector('.scrub');
+  const needle=document.querySelector('.needle');
   function syncPosition(){
     const [m,s]=tracks[playingTrack].time.split(':').map(Number);
     const total=Number.isFinite(soundtrack.duration)?soundtrack.duration:m*60+s;
@@ -153,6 +155,11 @@
     fill(seek);
     q('.elapsed').textContent=time(soundtrack.currentTime);
     q('.length').textContent=time(total);
+    miniSeek.max=seek.max;
+    miniSeek.value=seek.value;
+    miniSeek.setAttribute('aria-valuetext',seek.getAttribute('aria-valuetext'));
+    fill(miniSeek);
+    needle.style.setProperty('--travel',Math.min(1,soundtrack.currentTime/(total||1))*27+'deg');
   }
   function refreshControls(){
     const paused=soundtrack.paused;
@@ -172,12 +179,12 @@
     else soundtrack.muted=!soundtrack.muted;
   };
   volume.oninput=()=>{soundtrack.muted=false;soundtrack.volume=+volume.value;fill(volume)};
-  seek.oninput=()=>{
-    const point=Number(seek.value);
+  miniSeek.oninput=seek.oninput=event=>{
+    const point=Number(event.currentTarget.value);
     soundtrack.currentTime=point;
     if(!soundtrack.readyState&&soundtrack.preload==='none')soundtrack.preload='metadata';
     q('.elapsed').textContent=time(point);
-    fill(seek);
+    for(const el of [seek,miniSeek]){el.value=point;fill(el)}
   };
   for(const ev of ['timeupdate','loadedmetadata','durationchange'])soundtrack.addEventListener(ev,syncPosition);
   soundtrack.addEventListener('volumechange',refreshControls);

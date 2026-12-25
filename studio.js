@@ -21,7 +21,7 @@ function openStudio(id,size) {
   studio.innerHTML=`
     <header class="studio-bar">
       <div><img src="assets/sign.svg" alt="">${t('studio')}</div>
-      <button type="button" class="close" data-do="leave" autofocus aria-label="${t('close')}">×</button>
+      <button type="button" class="close" data-do="leave" autofocus aria-label="${t('close')}">${glyph('close')}</button>
     </header>
     <div class="studio-body">
       <div class="atelier-stage">
@@ -30,14 +30,14 @@ function openStudio(id,size) {
           <span class="magnifier" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21M6 10h8"/><path class="plus" d="M10 6v8"/></svg></span>
         </button>
         <div class="outfit-nav">
-          <button type="button" data-look-step="-1" aria-label="${t('previous')}">←</button>
+          <button type="button" data-look-step="-1" aria-label="${t('previous')}">${glyph('left')}</button>
           <span aria-live="polite"></span>
-          <button type="button" data-look-step="1" aria-label="${t('next')}">→</button>
+          <button type="button" data-look-step="1" aria-label="${t('next')}">${glyph('right')}</button>
         </div>
       </div>
       <article class="wardrobe">
         <header><div aria-live="polite"><span id="studio-city"></span><h2 id="studio-name"></h2></div>
-          <div class="small-nav"><button data-do="back" aria-label="${t('previous')}">←</button><button data-do="forward" aria-label="${t('next')}">→</button></div>
+          <div class="small-nav"><button data-do="back" aria-label="${t('previous')}">${glyph('left')}</button><button data-do="forward" aria-label="${t('next')}">${glyph('right')}</button></div>
         </header>
         <div class="fabric-bar" role="group" aria-label="${t('chooseScarf')}">${products.map((p,i)=>`<button title="${p.name}" aria-label="${p.name}" data-swatch="${i}"><i style="${fabricStyle(p.id)}"></i></button>`).join('')}</div>
         <fieldset class="look-panel"><legend>${local('造型','Outfit','Look')} <span id="look-label"></span></legend>
@@ -47,7 +47,10 @@ function openStudio(id,size) {
           <div class="studio-sizes"><button></button><button></button></div>
         </fieldset>
         <p class="studio-note"></p>
-        <button class="details-link" data-do="details">${local('详情与购物袋','Details & bag','Detalhes e sacola')} <span>↗</span></button>
+        <div class="fit-checkout">
+          <button type="button" class="print-text" data-do="details">${t('heroDetail')}</button>
+          <button type="button" class="cta ink" data-do="add">${t('add')} ${glyph('plus')}</button>
+        </div>
       </article>
     </div>`;
   paintStudio();
@@ -65,7 +68,7 @@ function paintStudio(){
   const onLocation=!bag && style===sources.length-1;
   const label=labels[bag?0:style];
   q('#studio-name').textContent=item.name;
-  q('#studio-city').textContent=item.place+'   /   '+t(item.season);
+  q('#studio-city').textContent=placeName(item)+'   /   '+t(item.season);
   q('#look-label').textContent=label;
   q('.look-panel').hidden=q('.outfit-nav').hidden=bag;
   q('.outfit-nav span').textContent=ordinal(style)+'  /  04';
@@ -84,8 +87,11 @@ function paintStudio(){
   });
   const note=bag?local('小方巾适合系在包上。','The small square is shown on a bag.','O lenço pequeno aparece na bolsa.'):
     local('照片仅作搭配参考，比例可能与实物有差异。','Styling photos are illustrative. Scarf scale may vary.','Fotos ilustrativas. A proporção do lenço pode variar.');
-  q('.studio-note').textContent=note+' '+local('尺寸待确认。≈ 为拟定尺寸。','Fit and measurements await samples. ≈ marks a proposed size.','Caimento e medidas dependem da amostra. ≈ indica uma proposta.');
+  q('.studio-note').textContent=note+' '+(item.season==='winter'?
+    local('尺寸待确认。≈ 为拟定尺寸。','Measurements await samples. ≈ marks a proposed size.','Medidas sujeitas à aprovação. ≈ indica uma proposta.'):
+    local('尺寸待确认。','Final measurements await samples.','Medidas sujeitas à aprovação da amostra.'));
   const photo=q('.studio-shot');
+  studio.dataset.scarf=item.id;
   const source=bag?stylingAsset(item.id,2):sources[style];
   q('.photo-window').setAttribute('aria-pressed',zoom);
   q('.photo-window').classList.toggle('on-location',onLocation);
@@ -95,7 +101,12 @@ function paintStudio(){
   photo.alt=item.name+' · '+label;
   if(photo.getAttribute('src')!==source){
     photo.src=source;
-    if(!reduceMotion.matches)photo.animate([{opacity:.35},{opacity:1}],{duration:270,easing:'ease-out'});
+    photo.decode().then(()=>{
+      if(photo.isConnected&&photo.getAttribute('src')===source&&!reduceMotion.matches){
+        photo.getAnimations().filter(a=>a instanceof Animation && a.id==='portrait').forEach(a=>a.cancel());
+        photo.animate([{opacity:.72,scale:'1.04'},{opacity:1,scale:'1'}],{id:'portrait',duration:395,easing:'cubic-bezier(.23,.7,.2,1)'});
+      }
+    }).catch(()=>{});
   }
 }
 function stepOutfit(delta){
@@ -123,7 +134,17 @@ studio.addEventListener('pointerup',e=>{
 studio.addEventListener('keydown',e=>{
   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
     e.preventDefault();
-    stepOutfit(e.key==='ArrowLeft'?-1:1);
+    const step=e.key==='ArrowLeft'?-1:1;
+    if(e.target.closest('[data-swatch]')){
+      const btn=studio.querySelectorAll('[data-swatch]')[modulo(fitting.index+step,products.length)];
+      btn.click();btn.focus({preventScroll:true});return;
+    }
+    if(e.target.closest('[data-measure]')){
+      const btn=studio.querySelector('[data-measure][aria-pressed=false]');
+      btn.click();btn.focus({preventScroll:true});return;
+    }
+    stepOutfit(step);
+    if(e.target.closest('[data-outfit]'))studio.querySelector('[data-outfit][aria-pressed=true]').focus({preventScroll:true});
   }
 });
 studio.addEventListener('click',e=>{
@@ -135,9 +156,14 @@ studio.addEventListener('click',e=>{
   const {do:op,swatch,outfit,measure,lookStep}=btn.dataset;
   const f=fitting;
   if(op==='leave')return studio.close();
+  if(op==='add'){
+    studio.close();
+    addToCart({id:products[f.index].id,size:f.size});
+    return;
+  }
   if(op==='details'){
     studio.close();
-    openProduct(products[f.index].id,true,false,f.size);
+    openProduct(products[f.index].id,false,false,f.size);
     return;
   }
   if(lookStep)return stepOutfit(+lookStep);
@@ -148,8 +174,8 @@ studio.addEventListener('click',e=>{
   if(op==='back'||op==='forward'||swatch!==undefined){
     const next=swatch!==undefined?+swatch:modulo(f.index+(op==='back'?-1:1),products.length);
     if(next!==f.index){
+      if(products[next].season!==products[f.index].season||products[next].season==='winter')f.size=initialSize(products[next]);
       f.index=next;
-      f.size=initialSize(products[next]);
     }
   }
   if(measure)f.size=measure;

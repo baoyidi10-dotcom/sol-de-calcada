@@ -1,0 +1,156 @@
+/* The photo spreads share the cover's margins, signature type, ink and controls. */
+:root{--body-size:clamp(.92rem,1.21vw,1.16rem);--leaf:#193e36;--terracotta:#9b402f}
+h2,h3,.panel-heading,.section-head h2{letter-spacing:-.026em}
+main section:not(.hero) .section-head{gap:clamp(16px,2vw,42px)}
+:is(#looks,#collection,.store-section,.story,.soundtrack) h2{font-size:clamp(3.15rem,7.9vw,9.8rem);line-height:1;letter-spacing:-.033em}
+:lang(zh-CN) :is(#looks,#collection,.store-section,.story,.soundtrack) h2{font-size:clamp(2.15rem,5.15vw,6.7rem);line-height:1.13;letter-spacing:.01em}
+:is(.collection,.store-section) .section-head p,.soundtrack p{font-size:var(--body-size);margin-top:14px;line-height:1.52}
+.glyph{pointer-events:none}
+button:active:not(:disabled,:has(img,video)){scale:.985}
+button:disabled{cursor:default}
+:is(#looks,.pictures,.story,#varal,.product-actions,.gift-layout,#studio,#panel,.memoir,.wear-end) :is(.cta,.action:not(.line-only),[data-fit]:not(.studio-item,.scarf-tile)){
+  --cta-size:clamp(.88rem,1.05vw,1.04rem);
+  padding:0 clamp(20px,2vw,36px);font:400 var(--cta-size)/1.15 var(--sans);
+  display:inline-flex;gap:clamp(18px,1.8vw,38px);align-items:center;justify-content:center;
+  min-height:var(--action-h);border-radius:100px;transition:background-color .25s,color .25s,border-color .25s;
+}
+:is(.cta,.action,[data-fit]) .glyph{width:1.05em;height:1.05em;stroke-width:1.9;transition:transform .29s var(--eased)}
+:is(.cta,.action,[data-fit]):hover .glyph{transform:translate(2px,-2px)}
+.cta.ink{background:var(--wine-deep);color:var(--ivory)}
+.cta.ink:hover{background:var(--terracotta);color:var(--ivory)}
+.print-text{font-size:var(--control);min-height:44px;position:relative;white-space:nowrap}
+.print-text:after{content:'';position:absolute;left:0;right:0;bottom:6px;border-bottom:1px solid;opacity:.53;transition:transform .25s;transform-origin:left}
+.print-text:hover:after{transform:scaleX(.68);opacity:1}
+:is(.ring-controls,.rail-nav,.product-switch,.story-arrows,.memoir-nav) button{
+ display:inline-grid;place-items:center;flex:none;width:clamp(44px,3.65vw,58px);aspect-ratio:1;height:auto;
+ transition:background-color .22s,color .22s,border-color .22s;
+}
+:is(.ring-controls,.rail-nav,.product-switch,.story-arrows,.memoir-nav) button .glyph{width:45%;height:45%;stroke-width:1.3}
+:is(.ring-controls,.rail-nav,.product-switch,.story-arrows,.memoir-nav) button:last-child:hover .glyph{translate:2px}
+:is(.ring-controls,.rail-nav,.product-switch,.story-arrows,.memoir-nav) button:first-of-type:hover .glyph{translate:-2px}
+#looks{padding-top:clamp(22px,4svh,60px);padding-bottom:clamp(18px,2.5svh,40px)}
+#looks .section-head{margin-bottom:clamp(20px,3.4svh,48px)}
+#looks #looks-title{font-size:clamp(3.45rem,min(8.15vw,11.8svh),9.5rem)}
+:lang(zh-CN) #looks #looks-title{font-size:clamp(2.12rem,min(5.4vw,7.7svh),7.8rem)}
+#look-count{font:400 var(--control)/1 var(--sans);letter-spacing:.05em;margin-right:13px}
+.ring-stage:not(.flat){height:clamp(340px,min(61svh,49vw),840px);touch-action:pan-y pinch-zoom;margin-inline:calc(-1 * var(--gutter));overflow:clip}
+.ring-stage:focus-visible{outline-offset:-4px}
+.ring-stage:not(.flat) .ring-track{width:clamp(250px,35vw,716px)}
+.ring-card{background:#2b0e15;color:var(--ivory)}
+.ring-card img{min-width:0;opacity:.82;object-position:center 39%}
+.ring-card .glyph{position:absolute;width:21px;height:21px;bottom:26px;right:25px;opacity:0}
+.ring-card[aria-current=true]{cursor:zoom-in}
+.ring-card:not([aria-current=true]){cursor:grab}
+.is-dragging .ring-card{cursor:grabbing}
+.ring-stage.flat .ring-card[aria-current=true]{outline:2px solid var(--gold);outline-offset:4px}
+.ring-stage.flat .ring-card{scroll-snap-align:center}
+.ring-caption{display:flex;gap:clamp(15px,1.7vw,34px);align-items:center;padding-block:clamp(20px,3svh,42px) 0}
+.ring-current{margin-right:auto}
+.ring-current h3{font-size:clamp(2rem,3.5vw,3.8rem);line-height:1}
+.ring-current p{margin-top:.47em;font-size:clamp(.85rem,1.05vw,1.07rem);line-height:1.3;color:#f3ceac}
+.swatch-detail{flex:none;position:relative;width:clamp(54px,5.3vw,100px);color:var(--ivory);border:1px solid #fff7;border-radius:50%;padding:4px}
+.swatch-detail .sample-fabric{width:100%;transition:transform .44s var(--eased)}
+.swatch-detail .glyph{position:absolute;bottom:0;right:0;background:var(--ivory);border-radius:50%;width:32%;height:32%;color:var(--wine);padding:6%}
+.swatch-detail:hover .sample-fabric{transform:rotate(16deg)}
+.ring-caption .cta{background:var(--sun);color:var(--wine-deep)}
+.ring-caption .cta:hover{background:var(--ivory)}
+#ring-picker{margin:12px auto 0;position:relative;align-self:center;width:clamp(264px,42vw,620px);max-width:100%;flex-wrap:nowrap}
+#ring-picker button{position:relative;width:12.5%;height:34px}
+#ring-picker button:before,#ring-picker button[aria-pressed=true]:before{width:100%;height:1px;background:#fff6;transition:background-color .24s}
+#ring-picker button:hover:before{background:var(--gold)}
+#ring-picker:after{content:"";position:absolute;left:0;top:calc(50% - 1.5px);height:3px;width:12.5%;background:var(--sun);transform:translateX(calc(100% * var(--pos,0)));transition:transform .55s var(--eased);pointer-events:none}
+.rail-nav{position:absolute;left:50%;transform:translateX(-50%)}
+.rail-caption{display:flex}
+.rail-names{margin-right:auto}
+.rail-caption .print-text{margin-right:10px}
+#rail-fit:before{display:none}
+.product-actions button[data-detail]{font-size:var(--control);text-underline-offset:6px}
+@media(max-width:1060px){
+ .rail-caption .print-text{display:none}
+}
+@media(max-width:760px){
+  :root{--gutter:clamp(18px,5vw,36px);--action-h:46px;--control:.86rem}
+  #looks {padding-block:45px 24px}
+  #look-count{margin-right:5px;font-size:.8rem;white-space:nowrap}
+  .ring-controls{gap:6px}
+  .ring-stage:not(.flat){height:min(93vw,60svh)}
+  .ring-stage:not(.flat) .ring-track{width:57vw}
+  .ring-caption{gap:11px;margin-block:0}
+  .ring-caption .print-text{display:none}
+  .ring-caption .cta{gap:12px}
+  .ring-current h3{font-size:clamp(1.7rem,5.1vw,2.2rem)}
+  .ring-current p{font-size:.8rem}
+  .rail-caption{display:grid;grid-template-columns:1fr auto}
+  .rail-nav{position:static;transform:none}
+  .rail-caption .print-text{display:inline-flex;align-items:center;justify-self:start}
+  .rail-caption #rail-fit{justify-self:end}
+  :is(#looks,.pictures,.story,#varal,.product-actions,.gift-layout,#panel,#studio,.memoir,.wear-end) :is(.cta,.action:not(.line-only),[data-fit]:not(.studio-item,.scarf-tile)){--cta-size:.84rem;padding-inline:17px;gap:12px}
+}
+@media(max-width:560px){
+  .ring-stage:not(.flat) .ring-track{width:62vw}
+  .ring-stage:not(.flat){height:min(104vw,60svh)}
+  #looks #looks-title{font-size:3.02rem}
+  .swatch-detail{width:40px;padding:2px}
+  .swatch-detail .glyph{width:16px;height:16px}
+  .ring-current h3{font-size:clamp(1.48rem,6.5vw,2.1rem)}
+  .ring-caption{gap:9px}
+  #looks .ring-caption .cta{gap:8px;font-size:.8rem;padding-inline:14px;min-height:44px}
+  #looks .ring-caption .cta .glyph{width:13px}
+  #ring-picker{margin-top:1em}
+  .ring-controls button,.rail-nav button{width:40px}
+}
+@media(max-width:374px){
+  .swatch-detail{display:none}
+  #look-count{font-size:.76rem;margin-right:1px}
+  #looks #looks-title{font-size:2.65rem}
+  .ring-caption{gap:6px}
+  .rail-nav{gap:1px}
+  .rail-nav output{min-width:52px}
+  #looks .ring-caption .cta{padding-inline:13px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition-duration:0s!important;animation-duration:0s!important;animation-iteration-count:1!important}
+}
+
+/* Board, die cut, fabric, printed face, turned edges. All lettering stays sharp. */
+#embalagem{background-color:#f5dec6;background-image:linear-gradient(110deg,#fff1d921 8%,#feeee255 46%,#b65d3910 100%);padding-bottom:clamp(48px,7.2vw,136px)}
+#package-grid{gap:clamp(20px,3.8vw,80px);margin-top:clamp(50px,5.5vw,99px);max-width:1750px;margin-inline:auto}
+.package-button{padding:0;display:grid;grid-template-columns:minmax(0,1fr);text-align:left;gap:clamp(18px,2.2vw,36px)}
+.package-art{container-type:inline-size;isolation:isolate;display:block;width:98%;color:var(--wine-deep);transition:transform .62s var(--eased),filter .6s}
+.carton{display:block;position:absolute;inset:0;background:linear-gradient(140deg,#ffffff1c,transparent 44%,#ab5e3210),var(--paper-tone);
+  border-radius:1.1cqw;box-shadow:inset 1px 1px 1px #ffffffe0,inset -1px -1px 1px #471b122f,0 1px 2px #45132021}
+.package-art:before{content:"";position:absolute;inset:1.3% -2.25% -1.6% 1%;border-radius:1cqw;background:color-mix(in srgb,var(--paper-tone),#45222d 32%);box-shadow:1px 2px 1px #5d251238,2.8cqw 3.1cqw 4cqw #572b191f,4cqw 6cqw 6cqw #52291819}
+.carton:before{content:'';position:absolute;inset:0 0 auto;height:2.1%;background:var(--edge-tone);box-shadow:inset 0 .4cqw .44cqw #fff5;border-radius:1cqw 1cqw 0 0}
+.carton:after{content:'';position:absolute;inset:0;background-image:url(assets/paper.svg);mix-blend-mode:multiply;opacity:.24}
+.carton-top,.carton-base,.carton-label{position:absolute;left:7%;right:7%;display:flex;align-items:center;justify-content:space-between}
+.carton-top{top:6%;font:600 3.02cqw/1.3 var(--sans);text-transform:uppercase;letter-spacing:.05em}
+.carton-top span{max-width:42%;text-align:right;text-wrap:balance}
+.carton-top img{width:43%;height:auto}
+.aperture{display:block;width:61%;aspect-ratio:1;border-radius:50%;left:19.5%;top:24.5%;position:absolute;overflow:hidden;background:var(--paper-tone);box-shadow:0 1px 1px #ffffffd1}
+.aperture i{position:absolute;inset:-2px;background:var(--fabric) var(--fabric-position)/var(--fabric-size) no-repeat;transition:translate .65s var(--eased),transform .47s var(--eased);transform:scale(1.21)}
+.aperture:after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset .65cqw 1.35cqw 2.2cqw #40151578,inset .3cqw .5cqw .35cqw #27111596}
+.carton-label{top:74.5%;font:400 13cqw/.97 var(--display);letter-spacing:-.025em}
+.carton-base{top:87%;font:400 4.3cqw/1 var(--sans);border-top:1px solid currentColor;padding-top:2.3cqw}
+.carton-base b{text-transform:uppercase;font-size:3.6cqw;letter-spacing:.06em}
+.silk-tip{position:absolute;left:5%;right:5%;top:1%;height:19%;border-radius:2.5cqw 1.5cqw 0 0;background:linear-gradient(88deg,#17090328,#fff2e433 12%,transparent 39%,#390e242a 95%),var(--fabric) var(--fabric-position)/100% auto;
+ box-shadow:inset .55cqw .4cqw 1cqw #26070e3b;transform:translateY(1%);transition:transform .6s var(--eased)}
+.inspect-sleeve{display:flex;gap:10px;align-items:center;justify-content:center;font-size:var(--control);min-height:34px}
+.inspect-sleeve .glyph{width:1em;height:1em;transition:transform .32s var(--eased)}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .package-button:is(:hover,:focus-visible) .aperture i{translate:0 -9%;transform:scale(1.35)}
+ .package-button:is(:hover,:focus-visible) .silk-tip{transform:translateY(-44%) rotate(-2deg)}
+ .package-button:is(:hover,:focus-visible) .inspect-sleeve .glyph{transform:translate(3px,-2px)}
+}
+@media(max-width:800px){
+ #package-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 7vw}
+ .package-button{gap:14px}
+ .inspect-sleeve{font-size:.83rem}
+}
+@media(min-width:761px) and (max-aspect-ratio:1/1){
+ .ring-stage:not(.flat) .ring-track{width:42vw}
+ .ring-stage:not(.flat){height:min(59svh,66vw)}
+}
+@media(min-aspect-ratio:19/10) and (min-width:960px){
+ .ring-stage:not(.flat) .ring-track{width:min(40vw,65svh)}
+ .ring-stage:not(.flat){height:min(65svh,760px)}
+}

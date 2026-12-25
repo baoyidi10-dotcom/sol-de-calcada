@@ -10,12 +10,15 @@ let projection;
 function measureTurn(){
   if (reduceMotion.matches) {
     projection=null;
-    for(const el of track.children) el.removeAttribute('style');
+    for(const el of track.children) {
+      el.removeAttribute('style');
+      el.firstElementChild.style.removeProperty('scale');
+    }
     return;
   }
   const width=track.getBoundingClientRect().width;
   const narrow=matchMedia('(max-width:760px)').matches;
-  projection={width,radius:width*(narrow?9/7:4/3),lens:narrow?960:1550};
+  projection={width,radius:width*(narrow?1.29:1.337),lens:width*(narrow?4.5:5.35)};
   drawTurn();
 }
 function drawTurn() {
@@ -42,6 +45,10 @@ function drawTurn() {
     const a=sin<0?inset:0, b=sin>0?inset:0;
     card.style.transform='translateX('+((left+right)/2)+'px) scale('+((right-left)/width)+','+tall+')';
     card.style.clipPath=inset<.001?'none':'polygon(0 '+a+'%,100% '+b+'%,100% '+(100-b)+'%,0 '+(100-a)+'%)';
+    // The frame follows the perspective of the turntable. Crop the print within it
+    // so a passing face never gets squeezed into the aspect ratio of a side panel.
+    const horizontal=(right-left)/width;
+    card.firstElementChild.style.scale=Math.min(4.6,Math.max(1,tall/horizontal))+' 1';
     card.style.visibility='visible';
   }
 }

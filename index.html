@@ -1,138 +1,253 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta name="referrer" content="no-referrer">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Explore the Sol de Calçada scarf collection, from Brazilian street scenes to details inspired by Guangzhou.">
   <meta name="theme-color" content="#652332">
-  <title>Sol de Calçada — Street light</title>
-  <link rel="preload" href="assets/quadra-poster.jpg" as="image">
-  <link rel="stylesheet" href="style.css?v=review9">
+  <title>Sol de Calçada — Scarves</title>
+  <link rel="preload" href="assets/cover-quadra.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="assets/poente.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="assets/work.woff" as="font" type="font/woff" crossorigin>
+  <link rel="icon" href="assets/sign.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
   <script defer src="vendor/gsap.min.js"></script>
   <script defer src="vendor/ScrollTrigger.min.js"></script>
   <script defer src="vendor/MotionPathPlugin.min.js"></script>
-  <script defer src="glide.js?v=review9"></script>
-  <script defer src="copy.js?v=review9"></script>
-  <script defer src="sizing.js?v=review9"></script>
-  <script defer src="site.js?v=review9"></script>
-  <script defer src="storefront.js?v=motion1"></script>
-  <link rel="stylesheet" href="campaign.css?v=review9">
-  <link rel="stylesheet" href="motion.css?v=review9">
-  <script defer src="motion.js?v=review9"></script>
-  <link rel="stylesheet" href="studio.css?v=review9">
+  <script defer src="glide.js"></script>
+  <script defer src="copy.js"></script>
+  <script defer src="sizing.js"></script>
+  <script defer src="plates.js"></script>
+  <script defer src="site.js"></script>
+  <script defer src="storefront.js"></script>
+  <link rel="stylesheet" href="campaign.css">
+  <link rel="stylesheet" href="motion.css">
+  <script defer src="motion.js"></script>
+  <link rel="stylesheet" href="studio.css">
   <script defer src="editorial.js"></script>
-  <script defer src="studio.js?v=review9"></script>
-  <link rel="stylesheet" href="continuity.css?v=8">
-  <script defer src="continuity.js?v=motion1"></script>
-  <link rel="stylesheet" href="study.css?v=motion1">
-  <script defer src="study.js?v=motion1"></script>
+  <script defer src="studio.js"></script>
+  <link rel="stylesheet" href="continuity.css">
+  <script defer src="continuity.js"></script>
+  <link rel="stylesheet" href="study.css">
+  <script defer src="study.js"></script>
   <link rel="stylesheet" href="letter.css">
   <script defer src="letter.js"></script>
+  <link rel="stylesheet" href="cover.css">
+  <link rel="stylesheet" href="editions.css">
+  <script defer src="maison.js"></script>
+  <link rel="stylesheet" href="postcard.css">
+  <link rel="stylesheet" href="shop.css">
+  <link rel="stylesheet" href="journey.css">
+  <script defer src="loupe.js"></script>
+  <script defer src="postcard.js"></script>
 </head>
 <body>
-  <a class="skip" href="#main" data-t="skip">跳至内容</a>
+  <a class="skip" href="#main" data-t="skip">Skip to content</a>
+  <svg xmlns="http://www.w3.org/2000/svg" class="toolkit" width="0" height="0" aria-hidden="true">
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M2 12h20m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M22 12H2m7-7-7 7 7 7"/></symbol>
+    <symbol id="i-ne" viewBox="0 0 24 24"><path d="M4 20 20 4M6 4h14v14"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 2v20m-8-8 8 8 8-8"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 22V2m-8 8 8-8 8 8"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4 4 20"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><circle cx="10.2" cy="10.2" r="7.6"/><path d="m16 16 6 6m-15-12h6M10 7v6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M3 12h18M12 3v18"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M3 12h18"/></symbol>
+    <symbol id="i-letter" viewBox="0 0 24 24"><path d="M1.5 4.5h21v15h-21zM2 5l10 8 10-8M2 19l7-8m13 8-7-8"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m2.5 11 6.5 7 12.5-13"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 1v15m-6-6 6 6 6-6M2 16v5h20v-5"/></symbol>
+  </svg>
   <header class="masthead">
-    <a class="brand" href="#top" aria-label="Sol de Calçada"><img src="assets/sol-logo.svg" alt="Sol de Calçada" width="100" height="51"></a>
-    <nav class="mast-nav" aria-label="导航" data-aria="navigation">
-      <a href="#looks" data-t="navLooks">造型</a>
-      <a href="#collection" data-t="navCollection">系列</a>
-      <button class="nav-studio" type="button" data-action="studio" data-t="studio">试戴间</button>
-      <a class="nav-wide" href="#presentes" data-t="navGifts">送礼</a>
-      <a class="memoir-link" href="#our-story"><span data-letter="nav"></span><svg viewBox="0 0 26 20" aria-hidden="true"><path d="M1 1.5h24v17H1zM1 2l12 9L25 2M1 18l8-8M25 18l-8-8"/></svg></a>
-    </nav>
-    <div class="mast-tools">
-      <button class="music-link" type="button" id="music-toggle" popovertarget="mini-player" aria-controls="mini-player" aria-expanded="false" aria-label="Som da Calçada">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M9 18V5l11-2v13M9 8l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="17" cy="16" rx="3" ry="2"/></svg>
+    <nav class="mast-nav" data-aria="navigation" aria-label="Navigation">
+      <button type="button" class="open-index" aria-haspopup="dialog" aria-controls="chapter-menu" aria-expanded="false">
+        <svg viewBox="0 0 28 18" width="28" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 5h26M1 13h26"/></svg>
+        <span data-t="menu">Menu</span>
       </button>
-      <label class="screen-reader" for="language" data-t="language">网站语言</label>
-      <select id="language">
-        <option value="zh">简中</option><option value="en">EN</option><option value="pt">PT-BR</option>
-      </select>
+      <a class="nav-wide ink-link" href="#collection" data-t="navCollection">Collection</a>
+      <button class="nav-studio ink-link" type="button" data-action="studio" data-t="studio">Fitting room</button>
+    </nav>
+    <a class="brand" href="#top" aria-label="Sol de Calçada"><img src="assets/sol-logo.svg" alt="Sol de Calçada" width="146" height="75"></a>
+    <div class="mast-tools">
+      <button class="music-link" type="button" id="music-toggle" data-aria="radio" popovertarget="mini-player" aria-controls="mini-player" aria-expanded="false" aria-label="Radio">
+        <span class="audio-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="tool-label" data-t="radio">Radio</span>
+      </button>
+      <label class="locale-switch">
+        <span class="screen-reader" data-t="language">Website language</span>
+        <span id="locale-label" aria-hidden="true">EN</span>
+        <svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+        <select id="language">
+          <option value="en" lang="en">English</option><option value="pt" lang="pt-BR">Português (BR)</option><option value="zh" lang="zh-CN">简体中文</option>
+        </select>
+      </label>
       <button class="bag-trigger" type="button" data-action="bag">
-        <span data-t="bag">购物袋</span><svg class="bag-icon" aria-hidden="true" viewBox="0 0 24 26" width="23" height="25" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 8h16l2 16H2zm4 1V6a4 4 0 0 1 8 0v3"/></svg><span id="bag-count" aria-live="polite">0</span>
+        <svg class="bag-icon" aria-hidden="true" viewBox="0 0 24 26" width="22" height="24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M4 8h16l2 16H2zm4 2V6a4 4 0 0 1 8 0v4"/></svg>
+        <span class="tool-label" data-t="bag">Bag</span> <span id="bag-count" aria-live="polite">0</span>
       </button>
     </div>
-    <section id="mini-player" class="mini-player" popover aria-labelledby="mini-title">
+    <section id="mini-player" class="mini-player" popover data-aria="miniRadio">
       <div class="mini-head"><h2 id="mini-title">Som da Calçada</h2>
-      <button type="button" id="mini-play" class="mini-play" data-t="playMusic">播放音乐</button></div>
-      <div id="mini-tracks" class="playlist" data-aria="tracks" aria-label="曲目"></div>
+      <button type="button" class="mini-close" popovertarget="mini-player" popovertargetaction="hide" data-aria="close"><svg class="glyph" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+      <div class="mini-console">
+        <button type="button" id="mini-play" class="mini-play"><span class="mini-label" aria-hidden="true"></span><span class="record-play" aria-hidden="true"></span></button>
+        <div class="mini-transport"><span id="current-tune" aria-live="polite"></span>
+          <div class="little-tools">
+            <button type="button" data-track-step="-1" data-aria="prevTrack"><svg class="glyph" aria-hidden="true"><use href="#i-left"/></svg></button>
+            <input type="range" class="scrub" value="0" min="0" max="249" step="1" data-aria="trackPoint">
+            <button type="button" data-track-step="1" data-aria="nextTrack"><svg class="glyph" aria-hidden="true"><use href="#i-right"/></svg></button>
+          </div>
+        </div></div>
+      <div id="mini-tracks" class="playlist" data-aria="tracks" aria-label="Tracks"></div>
     </section>
   </header>
 
+  <dialog id="chapter-menu" aria-label="Menu" data-aria="menu">
+    <div class="index-spread">
+      <div class="index-text">
+        <header>
+          <button type="button" class="close-index" autofocus><svg aria-hidden="true" viewBox="0 0 24 24" width="23" height="23" stroke="currentColor" stroke-width="1.5"><path d="M3 3l18 18M21 3 3 21"/></svg><span data-t="close">Close</span></button>
+          <img width="48" height="42" src="assets/sign.svg" alt="">
+        </header>
+        <nav data-aria="navigation" aria-label="Navigation" class="chapter-links">
+          <a href="#looks" data-scene="looks"><span data-t="navLooks">Lookbook</span></a>
+          <a href="#collection" data-scene="collection"><span data-t="navCollection">Collection</span></a>
+          <button type="button" data-open-studio data-scene="fitting"><span data-t="studio">Fitting room</span></button>
+          <a href="#presentes" data-scene="gifts"><span data-t="navGifts">Gifts</span></a>
+          <a class="memoir-link" href="#our-story" data-scene="letter"><span data-letter="nav"></span></a>
+        </nav>
+        <nav class="other-links" data-aria="storeGuide">
+          <a href="#jeitos" data-scene="wear" data-t="wearTitle">Ways to wear</a>
+          <a href="#embalagem" data-scene="sleeves" data-t="packageTitle">The sleeves</a>
+          <a href="#stories" data-scene="origin" data-t="storyTitle">From street to print</a>
+          <a href="#som" data-scene="radio" data-t="musicTitle">Som da Calçada</a>
+        </nav>
+        <div class="index-languages" role="group" data-aria="language">
+          <button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="pt" lang="pt-BR">Português</button><button type="button" data-lang="zh" lang="zh-CN">简体中文</button>
+        </div>
+      </div>
+      <div class="index-photo" aria-hidden="true"><img src="assets/letter-suitcase.webp" alt="" loading="lazy"><div class="photo-label"></div></div>
+    </div>
+  </dialog>
+
   <main id="main" class="draw-signatures">
     <div class="passage">
-    <section class="hero" id="top" aria-labelledby="hero-title">
+    <section class="hero" id="top" data-scarf="quadra" data-layout="double" data-season="summer" style="--pin-x:64%;--pin-y:66%;--cover-ink:#521f17" aria-labelledby="hero-title">
       <div class="interlude" aria-hidden="true">
         <div class="lettering"><div class="brand-line"></div><div class="city-line"></div></div>
       </div>
-      <div class="transfer" aria-hidden="true"><img alt="" src="assets/quadra-look.webp"></div>
+      <div class="postage" aria-hidden="true">
+        <div class="perforations">
+          <div class="postal-print"></div>
+          <div class="postage-credit"><span></span><i></i><b></b></div>
+        </div>
+      </div>
+      <div class="transfer" aria-hidden="true"><img alt="" src="assets/quadra-city.webp"></div>
       <svg class="court-trace" viewBox="0 0 1000 600" preserveAspectRatio="none" fill="none" aria-hidden="true">
         <path pathLength="1" d="M-10 345 C174 275 221 634 32 530 C-82 467 156 282 310 443 S603 650 774 414 S1008 216 962 281 S707 245 883 20 L921 -23"/>
       </svg>
       <div class="passage-sun" aria-hidden="true"></div>
       <figure class="hero-image">
-        <img src="assets/quadra-poster.jpg" alt="佩戴蓝色和橙色 Sol de Quadra 方巾的模特" width="882" height="887" fetchpriority="high">
-        <video id="walk" muted playsinline preload="none" aria-hidden="true" disablepictureinpicture></video>
-        <div class="walk-progress" aria-hidden="true"></div>
-        <button type="button" id="walk-control" hidden></button>
+        <div class="frames">
+          <img class="cover-shot" style="--face:73%" src="assets/cover-quadra.webp" alt="Sol de Quadra" width="1672" height="941" fetchpriority="high">
+        </div>
         <figcaption class="screen-reader" aria-live="polite"><span id="hero-name">Sol de Quadra</span><span id="hero-place">São Paulo</span></figcaption>
       </figure>
       <div class="hero-copy">
-        
         <div class="hero-main">
-          <h1 id="hero-title" >Sol de Quadra</h1>
-          <p class="hero-desc" >以圣保罗球场为灵感，让广式几何纹样沿着球场线展开。</p>
+          <div class="hero-lockup">
+            <h1 id="hero-title"><span class="line">Sol <em>de</em></span> <span class="line">Quadra</span></h1>
+            <button class="post-office" type="button" data-action="origin" aria-label="São Paulo Brasil">
+              <svg viewBox="0 0 168 124" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true">
+                <defs>
+                  <path id="from-city" d="M19 62a43 43 0 1 1 86 0"/>
+                  <path id="to-brasil" d="M12 62a50 50 0 1 0 100 0"/>
+                </defs>
+                <circle cx="62" cy="62" r="58"/><circle cx="62" cy="62" r="36.5"/>
+                <g class="post-letters" stroke="none" fill="currentColor">
+                  <text><textPath href="#from-city" id="stamp-city" startOffset="50%" text-anchor="middle">São Paulo</textPath></text>
+                  <text><textPath href="#to-brasil" startOffset="50%" text-anchor="middle">Brasil</textPath></text>
+                  <circle cx="15.5" cy="65" r="2.3"/><circle cx="108.5" cy="65" r="2.3"/>
+                </g>
+                <g stroke-linecap="round" class="cancel-ink">
+                  <path d="M88 51c24-16 41 14 75-3M88 60c24-16 41 14 75-3M88 69c24-16 41 14 75-3M88 78c24-16 41 14 75-3"/>
+                </g>
+              </svg>
+              <span class="post-sun" aria-hidden="true"></span>
+            </button>
+          </div>
+          <p class="hero-desc" data-t="heroBody">São Paulo’s sunlit courts meet the window patterns of Guangzhou.</p>
           <div class="hero-actions">
-            <button class="film-button" type="button" data-action="film"><svg aria-hidden="true" viewBox="0 0 42 42" width="38" height="38"><circle cx="21" cy="21" r="20" stroke="currentColor" fill="none"/><path fill="currentColor" d="M17 14L28 21L17 28Z"/></svg><span data-t="film">观看走秀短片</span></button>
-            <button class="hero-link" type="button" data-action="hero-fit"><span data-t="try">试戴这款</span><span aria-hidden="true">↗</span></button>
-            <a class="hero-link" href="#looks"><span data-t="explore">探索系列</span><span aria-hidden="true">↓</span></a>
+            <button type="button" class="cta" data-action="hero-fit"><span data-t="try">Try this scarf</span><svg class="glyph" aria-hidden="true"><use href="#i-ne"/></svg></button>
+            <button type="button" class="film-button" data-action="film" aria-haspopup="dialog">
+              <span class="trailer">
+                <video id="walk" poster="assets/quadra-poster.jpg" muted playsinline preload="none" aria-hidden="true" disablepictureinpicture></video>
+                <span class="walk-progress" aria-hidden="true"></span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5 20 12 6 20.5Z" stroke="currentColor" fill="currentColor" stroke-linejoin="round"/></svg>
+              </span><span data-t="film">Watch the film</span>
+            </button>
+            <button type="button" class="hero-view ink-link" data-action="print" hidden><span data-t="heroDetail">See the print</span><svg class="glyph" aria-hidden="true"><use href="#i-eye"/></svg></button>
           </div>
         </div>
-        <div class="hero-picker">
-          <div class="hero-seasons" role="group" data-aria="filterLabel" aria-label="筛选系列">
-            <button type="button" data-hero-season="summer" data-t="summer" aria-pressed="true">夏日</button>
-            <button type="button" data-hero-season="winter" data-t="winter" aria-pressed="false">冬日</button>
+        <button class="thread-pin" type="button" data-action="print" data-aria="heroDetail" aria-haspopup="dialog"><span class="pin-center"><svg aria-hidden="true" class="glyph"><use href="#i-plus"/></svg></span><span data-t="heroDetail">See the print</span></button>
+        <div class="cover-baseline">
+          <div class="hero-picker">
+            <div class="hero-seasons" role="group" data-aria="filterLabel">
+              <button type="button" data-hero-season="summer" aria-pressed="true" data-t="summer" aria-pressed="true">Summer</button>
+              <button type="button" data-hero-season="winter" data-t="winter" aria-pressed="false">Winter</button>
+            </div>
+            <div id="hero-scarves" class="hero-scarves" role="group" data-aria="chooseScarf">
+              <button type="button" aria-label="Sol de Quadra" data-hero-look="quadra" aria-pressed="true"><i aria-hidden="true" class="sample-fabric" style="background-image:url(assets/quadra-print.webp)"></i></button>
+              <button type="button" aria-label="Caju de Feira" data-hero-look="caju" aria-pressed="false"><i aria-hidden="true" class="sample-fabric" style="background-image:url(assets/caju-print.webp)"></i></button>
+              <button type="button" aria-label="Frevo no Pé" data-hero-look="frevo" aria-pressed="false"><i aria-hidden="true" class="sample-fabric" style="background-image:url(assets/frevo-print.webp)"></i></button>
+              <button type="button" aria-label="Costa de Jade" data-hero-look="jade" aria-pressed="false"><i aria-hidden="true" class="sample-fabric" style="background-image:url(assets/jade-print.webp)"></i></button>
+            </div>
           </div>
-          <div id="hero-scarves" class="hero-scarves" role="group" data-aria="chooseScarf" aria-label="选择围巾"></div>
+          <a class="turn-page" href="#looks" data-aria="explore"><svg class="glyph" aria-hidden="true"><use href="#i-down"/></svg></a>
+          <div class="cover-paging">
+            <button type="button" class="circle" data-cover="-1" data-aria="previous"><svg class="glyph" aria-hidden="true"><use href="#i-left"/></svg></button>
+            <span class="folio" aria-hidden="true"><span id="cover-number">01</span><span class="folio-line"></span>08</span>
+            <button type="button" class="circle" data-cover="1" data-aria="next"><svg class="glyph" aria-hidden="true"><use href="#i-right"/></svg></button>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="looks" id="looks" aria-labelledby="looks-title">
       <div class="section-head">
-        <div><h2 id="looks-title" data-t="ringTitle">造型一览</h2><p data-t="ringHint">左右滑动切换造型，选中后进入试戴。</p></div>
+        <div><h2 id="looks-title" data-t="ringTitle">Lookbook</h2><p class="screen-reader" id="ring-hint" data-t="ringHint">Swipe or use the arrow keys to browse. Select the centre portrait to try it on.</p></div>
         <div class="ring-controls"><span id="look-count"></span>
-          <button type="button" id="previous" aria-label="上一款造型" data-aria="previous">←</button>
-          <button type="button" id="next" aria-label="下一款造型" data-aria="next">→</button>
+          <button type="button" id="previous" aria-label="Previous look" data-aria="previous"><svg class="glyph" aria-hidden="true"><use href="#i-left"/></svg></button>
+          <button type="button" id="next" aria-label="Next look" data-aria="next"><svg class="glyph" aria-hidden="true"><use href="#i-right"/></svg></button>
         </div>
       </div>
-      <div class="ring-stage" id="ring-stage" role="group" aria-label="造型一览" data-aria="ringTitle" tabindex="0">
+      <div class="ring-stage" id="ring-stage" aria-describedby="ring-hint" role="group" aria-label="Lookbook" data-aria="ringTitle" tabindex="0">
         <div class="ring-track" id="ring-track"></div>
       </div>
       <div class="ring-caption">
+        <button type="button" class="swatch-detail" data-action="ring-print" data-aria="heroDetail"><i class="sample-fabric" aria-hidden="true"></i><svg class="glyph" aria-hidden="true"><use href="#i-plus"/></svg></button>
         <div class="ring-current" aria-live="polite"><h3 id="look-name">Sol de Quadra</h3><p id="look-place">São Paulo</p></div>
-        <button class="action dark" type="button" data-action="ring-fit"><span data-t="try">试戴这款</span><span aria-hidden="true">↗</span></button>
+        <button type="button" data-action="ring-print" class="print-text" data-t="heroDetail">See the print</button>
+        <button class="cta" type="button" data-action="ring-fit"><span data-t="try">Try this scarf</span><svg class="glyph" aria-hidden="true"><use href="#i-ne"/></svg></button>
       </div>
-      <div class="ring-picker" id="ring-picker" role="group" aria-label="选择造型" data-aria="chooseLook"></div>
+      <div class="ring-picker" id="ring-picker" role="group" aria-label="Choose a look" data-aria="chooseLook"></div>
     </section>
 
     </div>
     <section class="collection" id="collection" aria-labelledby="collection-title">
       <div class="section-head">
-        <div><h2 id="collection-title" data-t="collectionTitle">方巾与围巾</h2><p data-t="collectionBody">巴西街头的色彩，与广州衣饰的细节相遇。</p></div>
-        <div class="filters" id="filters" role="group" aria-label="筛选系列" data-aria="filterLabel">
-          <button type="button" data-filter="all" data-t="all" aria-pressed="true">全部</button>
-          <button type="button" data-filter="summer" data-t="summer" aria-pressed="false">夏日</button>
-          <button type="button" data-filter="winter" data-t="winter" aria-pressed="false">冬日</button>
+        <div><h2 id="collection-title" data-t="collectionTitle">The collection</h2><p data-t="collectionBody">Colour from Brazilian streets, with details drawn from Guangzhou dress and craft.</p></div>
+        <div class="filters" id="filters" role="group" aria-label="Filter the collection" data-aria="filterLabel">
+          <button type="button" data-filter="all" data-t="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="summer" data-t="summer" aria-pressed="false">Summer</button>
+          <button type="button" data-filter="winter" data-t="winter" aria-pressed="false">Winter</button>
         </div>
       </div>
       <div id="view-switch" class="view-switch" role="group" data-aria="catalogView" hidden>
         <button type="button" data-mode="rail" aria-controls="varal">
-          <svg viewBox="0 0 24 20" aria-hidden="true"><path d="M1 3h22M5 1v6m4-6v6m6-6v6m4-6v6M3 7h8v8H3zM14 7h7v11h-7z"/></svg><span data-t="rail"></span>
+          <svg viewBox="0 0 24 20" aria-hidden="true"><path d="M1 3h22M5 1v6m4-6v6m6-6v6m4-6v6M3 7h8v8H3zM14 7h7v11h-7z"/></svg><span data-t="rail">Rail</span>
         </button>
         <button type="button" data-mode="grid" aria-controls="catalog">
-          <svg viewBox="0 0 24 20" aria-hidden="true"><path d="M3 1h7v7H3zM14 1h7v7h-7zM3 12h7v7H3zM14 12h7v7h-7z"/></svg><span data-t="grid"></span>
+          <svg viewBox="0 0 24 20" aria-hidden="true"><path d="M3 1h7v7H3zM14 1h7v7h-7zM3 12h7v7H3zM14 12h7v7h-7z"/></svg><span data-t="grid">Grid</span>
         </button>
       </div>
       <div class="catalog" id="catalog"></div>
@@ -141,95 +256,152 @@
         <div class="rail-caption">
           <div class="rail-names"><h3></h3><p></p></div>
           <div class="rail-nav">
-            <button type="button" data-step="-1" data-aria="previous">←</button>
+            <button type="button" data-step="-1" data-aria="previous"><svg class="glyph" aria-hidden="true"><use href="#i-left"/></svg></button>
             <output></output>
-            <button type="button" data-step="1" data-aria="next">→</button>
+            <button type="button" data-step="1" data-aria="next"><svg class="glyph" aria-hidden="true"><use href="#i-right"/></svg></button>
           </div>
-          <button type="button" class="action dark" id="rail-fit"><span data-t="try"></span><span aria-hidden="true">↗</span></button>
+          <button type="button" data-action="rail-print" class="print-text" data-t="heroDetail">See the print</button>
+          <button type="button" class="cta ink" id="rail-fit"><span data-t="try">Try this scarf</span><svg class="glyph" aria-hidden="true"><use href="#i-ne"/></svg></button>
         </div>
       </div>
     </section>
-    <nav class="store-strip" aria-label="系列指南" data-aria="storeGuide">
-      <a href="#jeitos" data-t="wearTitle">佩戴指南</a>
-      <a href="#presentes" data-t="giftTitle">礼盒套装</a>
-      <a href="#embalagem" data-t="packageTitle">佩巾包装</a>
+    <nav class="store-strip" aria-label="Shop guide" data-aria="storeGuide">
+      <a href="#jeitos" data-t="wearTitle">Ways to wear</a>
+      <a href="#presentes" data-t="giftTitle">Gift kits</a>
+      <a href="#embalagem" data-t="packageTitle">The sleeves</a>
       <a href="#som" data-t="musicTitle">Som da Calçada</a>
       <a class="story-shortcut" href="#our-story"><span data-letter="nav"></span> <span lang="pt-BR">Me traz um lenço</span></a>
     </nav>
     <section class="store-section ways" id="jeitos" aria-labelledby="wear-title">
-      <div class="section-head">
-        <div><h2 id="wear-title" data-t="wearTitle">佩戴指南</h2><p data-t="wearIntro">从领口到发间，一条方巾有多种戴法。</p></div>
-        <div class="filters store-filters" id="wear-filters" role="group" data-aria="filterLabel" aria-label="筛选系列">
-          <button type="button" data-wear-season="summer" data-t="summer">夏日</button>
-          <button type="button" data-wear-season="winter" data-t="winter">冬日</button>
+      <div class="styling-desk">
+        <header class="section-head">
+          <div><h2 id="wear-title" data-t="wearTitle">Ways to wear</h2><p data-t="wearIntro">Fold a triangle at the neck, tie it over your hair or knot it around a bag handle.</p></div>
+          <div class="filters store-filters" id="wear-filters" role="group" data-aria="filterLabel" aria-label="Filter the collection">
+            <button type="button" data-wear-season="summer" data-t="summer">Summer</button>
+            <button type="button" data-wear-season="winter" data-t="winter">Winter</button>
+          </div>
+        </header>
+        <div class="style-choice">
+          <div id="wear-options" class="wear-options" role="group" data-aria="chooseScarf" aria-label="Choose a scarf"></div>
+          <h3 id="wear-current" aria-live="polite"></h3>
+        </div>
+        <div class="wear-controls">
+          <button type="button" class="circle" data-style-step="-1" data-aria="previous" aria-controls="wear-views"><svg class="glyph" aria-hidden="true"><use href="#i-left"/></svg></button>
+          <button type="button" class="circle" data-style-step="1" data-aria="next" aria-controls="wear-views"><svg class="glyph" aria-hidden="true"><use href="#i-right"/></svg></button>
+        </div>
+        <div id="wear-views" class="wear-views" role="group" aria-labelledby="wear-current"></div>
+        <div class="wear-end">
+          <button id="wear-try" type="button" class="cta"><span data-t="try">Try this scarf</span><svg class="glyph" aria-hidden="true"><use href="#i-ne"/></svg></button>
+          <p data-t="wearNote">Illustrative photos. Scale may vary.</p>
         </div>
       </div>
-      <div id="wear-options" class="wear-options" role="group" data-aria="chooseScarf" aria-label="选择围巾"></div>
-      <div id="wear-views" class="wear-views"></div>
-      <div class="wear-end"><p data-t="wearNote">广州系列搭配示意。</p><button id="wear-try" type="button" class="action pale"><span data-t="try">试戴这款</span></button></div>
     </section>
 
     <section class="store-section gifts" id="presentes" aria-labelledby="gifts-title">
       <div class="section-head">
-        <div><h2 id="gifts-title" data-t="giftTitle">礼盒套装</h2><p data-t="giftIntro">自选两条或三条围巾，搭配品牌礼盒。</p></div>
-        <div class="filters store-filters" id="kit-filters" role="group" data-aria="filterLabel" aria-label="筛选系列">
-          <button type="button" data-kit-season="summer" data-t="summer">夏日</button>
-          <button type="button" data-kit-season="winter" data-t="winter">冬日</button>
+        <div><h2 id="gifts-title" data-t="giftTitle">Gift kits</h2><p data-t="giftIntro">Pick two or three scarves for a Sol de Calçada gift box.</p></div>
+        <div class="filters store-filters" id="kit-filters" role="group" data-aria="filterLabel" aria-label="Filter the collection">
+          <button type="button" data-kit-season="summer" data-t="summer">Summer</button>
+          <button type="button" data-kit-season="winter" data-t="winter">Winter</button>
         </div>
       </div>
       <div class="gift-layout">
         <figure class="gift-collection">
           <div id="gift-collection-art"></div>
-          <figcaption><span data-t="boxClosed"></span><span data-t="boxOpen"></span></figcaption>
+          <figcaption><span data-t="boxClosed">Box closed</span><span data-t="boxOpen">Box open</span></figcaption>
         </figure>
         <div id="gift-kits" class="gift-kits"></div>
       </div>
-      <a class="gift-dedication" href="#our-story">
-        <span data-letter="campaign"></span>
-        <strong data-letter="gift"></strong>
-        <span><span data-letter="nav"></span> ↘</span>
-      </a>
+      <article class="correio" id="postcards">
+        <div class="correio-copy">
+          <h3 data-letter="gift"></h3>
+          <p data-t="postcardLead">Choose a place that reminds you of them. Write a few words to take home.</p>
+          <div class="mail-actions">
+            <button type="button" class="cta ink" data-card="featured" aria-haspopup="dialog">
+              <svg class="glyph" aria-hidden="true"><use href="#i-letter"/></svg>
+              <span data-t="writeCard">Write a postcard</span>
+            </button>
+            <a class="print-text" href="#our-story" data-letter="nav"></a>
+          </div>
+        </div>
+        <button class="post-pile" type="button" data-card="featured" data-aria="writeCard" aria-haspopup="dialog">
+          <span class="proof-sheet paper-two"></span><span class="proof-sheet paper-one"></span>
+          <canvas width="1360" height="850" aria-hidden="true"></canvas>
+        </button>
+      </article>
     </section>
 
     <section class="store-section packages" id="embalagem" aria-labelledby="package-title">
       <div class="section-head">
-        <div><h2 id="package-title" data-t="packageTitle">围巾包装</h2><p data-t="packageIntro">每款围巾都有自己的包装图案。</p></div>
-        <div class="filters store-filters" id="package-filters" role="group" data-aria="filterLabel" aria-label="筛选系列">
-          <button type="button" data-package-season="summer" data-t="summer">夏日</button>
-          <button type="button" data-package-season="winter" data-t="winter">冬日</button>
+        <div><h2 id="package-title" data-t="packageTitle">The sleeves</h2><p data-t="packageIntro">A little window onto the print inside.</p></div>
+        <div class="filters store-filters" id="package-filters" role="group" data-aria="filterLabel" aria-label="Filter the collection">
+          <button type="button" data-package-season="summer" data-t="summer">Summer</button>
+          <button type="button" data-package-season="winter" data-t="winter">Winter</button>
         </div>
       </div>
       <div id="package-grid" class="package-grid"></div>
     </section>
 
     <section class="story" id="stories" aria-labelledby="story-title">
-      <figure class="story-art"><img src="assets/caju-market.webp" alt="" loading="lazy"></figure>
+      <figure class="story-art">
+        <img src="assets/caju-market.webp" alt="" loading="lazy" draggable="false">
+        <span class="unfolded" aria-hidden="true"></span>
+        <span class="thread-guide" aria-hidden="true">
+          <svg viewBox="0 0 34 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 5 4 12l7 7M23 5l7 7-7 7"/></svg>
+        </span>
+        <input type="range" class="story-slider" min="0" max="100" step="1" value="12" data-aria="compare" aria-label="Slide between the street and the print">
+        <button class="story-print" type="button" aria-pressed="false">
+          <span></span><svg class="glyph" aria-hidden="true"><use href="#i-right"/></svg>
+        </button>
+      </figure>
       <article class="story-page">
-        <header><span data-t="storyTitle"></span><span id="story-count"></span></header>
+        <header><span data-t="storyTitle">From street to print</span><span id="story-count"></span></header>
         <article class="story-copy" aria-live="polite" aria-atomic="true">
           <span id="story-place"></span>
           <h2 id="story-title"></h2>
           <p id="story-body"></p>
         </article>
-        <footer><button class="story-try" data-t="try" type="button"></button>
-          <nav class="story-arrows" data-aria="chooseScarf"><button data-story="-1" data-aria="previous" type="button">←</button>
-            <button data-story="1" data-aria="next" type="button">→</button></nav>
+        <footer>
+          <button class="story-try cta ink" type="button"><span data-t="try">Try this scarf</span><svg class="glyph" aria-hidden="true"><use href="#i-ne"/></svg></button>
+          <button class="journey-note" data-card="caju" type="button" aria-haspopup="dialog">
+            <span class="tiny-stamp" aria-hidden="true"><i></i></span>
+            <span data-t="writeCard">Write a postcard</span>
+          </button>
+          <nav class="story-arrows" data-aria="chooseScarf"><button data-story="-1" data-aria="previous" type="button"><svg class="glyph" aria-hidden="true"><use href="#i-left"/></svg></button>
+            <button data-story="1" data-aria="next" type="button"><svg class="glyph" aria-hidden="true"><use href="#i-right"/></svg></button></nav>
         </footer>
         <aside class="story-line" aria-hidden="true"></aside>
       </article>
     </section>
 
     <section class="store-section soundtrack" id="som" aria-labelledby="music-title">
-      <div class="album"><button class="record" type="button" hidden>
+      <div class="album"><div class="platter">
+        <button class="record" type="button" hidden>
         <span class="vinyl" aria-hidden="true"><span class="record-label"></span></span>
         <span class="record-play" aria-hidden="true"></span>
-      </button></div>
+      </button>
+        <svg viewBox="0 0 520 510" class="needle" fill="none" aria-hidden="true">
+          <g stroke="#ffdc95">
+            <circle cx="496" cy="37" r="19" fill="#431628" stroke-width="2"/>
+            <circle cx="496" cy="37" r="14"/>
+            <g class="arm">
+              <path d="m495 37-18 138q-1 12-10 19l-39 32" stroke="#2c101d" stroke-width="10" stroke-linecap="round"/>
+              <path d="m495 37-18 138q-1 12-10 19l-39 32" stroke-width="5" stroke-linecap="round"/>
+              <path d="M495 37 500 4" stroke="#e9aa59" stroke-width="11"/>
+              <path d="M495 37 500 4" stroke-width="6"/>
+              <path d="m438 209 10 12-29 23-10-12z" fill="#d49747" stroke-width="1.75"/>
+              <path d="M430 224l-12 10"/>
+            </g>
+            <circle cx="496" cy="37" r="8" fill="#4c1626" stroke-width="2"/><circle cx="496" cy="37" r="3" fill="#ffdb99"/>
+          </g>
+        </svg>
+      </div></div>
       <div class="music-controls">
-        <div><h2 id="music-title" data-t="musicTitle">Som da Calçada</h2><p data-t="musicIntro">边挑围巾，边听波萨诺瓦与桑巴。</p></div>
-        <div id="playlist" data-first-track="Modern Jazz Samba" class="playlist" role="group" data-aria="tracks" aria-label="曲目"></div>
+        <div><h2 id="music-title" data-t="musicTitle">Som da Calçada</h2><p data-t="musicIntro">Bossa nova and instrumental samba to browse to.</p></div>
+        <div id="playlist" data-first-track="Modern Jazz Samba" class="playlist" role="group" data-aria="tracks" aria-label="Tracks"></div>
         <audio id="soundtrack" controls preload="none" data-aria="musicTitle" aria-label="Som da Calçada"></audio>
         <p id="music-status" class="note" role="status" hidden></p>
-        <details class="sound-credit"><summary data-t="musicCredits">音乐版权</summary><p>Kevin MacLeod (Incompetech) · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p><div id="music-sources"></div></details>
+        <details class="sound-credit"><summary data-t="musicCredits">Music credits</summary><p>Kevin MacLeod (Incompetech) · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p><div id="music-sources"></div></details>
       </div>
     </section>
     <section id="our-story" aria-labelledby="memoir-title">
@@ -246,7 +418,7 @@
             <span data-letter="read"></span>
           </button>
           <div class="memory-nav">
-            <button type="button" data-turn="-1">←</button><button type="button" data-turn="1">→</button>
+            <button type="button" data-turn="-1"><svg class="glyph" aria-hidden="true"><use href="#i-left"/></svg></button><button type="button" data-turn="1"><svg class="glyph" aria-hidden="true"><use href="#i-right"/></svg></button>
           </div>
         </div>
       </div>
@@ -266,20 +438,91 @@
 
   <div class="footer-ribbon" aria-hidden="true"><span>Sol de Calçada · São Paulo — Guangzhou · Sol de Calçada · São Paulo — Guangzhou · Sol de Calçada</span></div>
   <footer class="footer">
-    <img src="assets/sol-logo.svg" alt="Sol de Calçada" width="112" height="58">
-    <div class="endnote"><a href="#our-story" data-letter="tagline"></a><p data-t="previewNote">系列预览 · 广州系列概念图 · 仅供测试下单</p></div>
-    <a href="#top" data-t="backTop">返回顶部 ↑</a>
+    <div class="endnote">
+      <a href="#top" class="endnote-logo"><img src="assets/sol-logo.svg" alt="Sol de Calçada" width="150" height="77"></a>
+      <p data-letter="tagline"></p>
+    </div>
+    <nav class="endnote-nav" data-aria="navCollection">
+      <a class="ink-link" href="#collection" data-t="navCollection">Collection</a>
+      <a class="ink-link" href="#looks" data-t="navLooks">Lookbook</a>
+      <button type="button" class="ink-link" data-action="studio" data-t="studio">Fitting room</button>
+      <a class="ink-link" href="#jeitos" data-t="wearTitle">Ways to wear</a>
+      <a class="ink-link" href="#presentes" data-t="giftTitle">Gift kits</a>
+    </nav>
+    <nav class="endnote-nav" data-aria="more">
+      <a class="ink-link" href="#our-story" data-letter="nav"></a>
+      <a class="ink-link" href="#stories" data-t="storyTitle">From street to print</a>
+      <a class="ink-link" href="#embalagem" data-t="packageTitle">The sleeves</a>
+      <a class="ink-link" href="#som" data-t="musicTitle">Som da Calçada</a>
+      <button class="ink-link" type="button" data-card="featured" data-t="writeCard" aria-haspopup="dialog">Write a postcard</button>
+    </nav>
+    <a class="end-up" href="#top"><span data-t="backTop">Back to top</span><svg class="glyph" aria-hidden="true"><use href="#i-up"/></svg></a>
+    <div class="endnote-colophon">
+      <span data-t="previewNote">Collection preview with AI campaign imagery and film. Test orders only.</span>
+      <div class="index-languages" role="group" data-aria="language">
+        <button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="pt" lang="pt-BR">Português</button><button type="button" data-lang="zh" lang="zh-CN">简体中文</button>
+      </div>
+    </div>
   </footer>
   <dialog id="panel" aria-labelledby="panel-title"><div id="panel-inner"></div></dialog>
+  <dialog id="loupe" aria-labelledby="loupe-heading">
+    <header>
+      <h2 id="loupe-heading"></h2>
+      <button type="button" class="circle" data-aria="close" data-loupe="close" autofocus><svg class="glyph" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </header>
+    <button type="button" class="loupe-field" data-aria="zoomIn" aria-describedby="zoom-help">
+      <span><img alt="" draggable="false"></span>
+    </button>
+    <footer>
+      <span id="zoom-help" data-t="zoomHint">Tap to zoom. Drag to explore.</span>
+      <div>
+        <button class="circle" data-loupe="out" data-aria="zoomOut"><svg class="glyph" aria-hidden="true"><use href="#i-minus"/></svg></button>
+        <output id="zoom-level"></output>
+        <button class="circle" data-loupe="in" data-aria="zoomIn"><svg class="glyph" aria-hidden="true"><use href="#i-plus"/></svg></button>
+      </div>
+    </footer>
+  </dialog>
   <dialog id="studio" aria-labelledby="studio-name"></dialog>
+  <dialog id="postcard" aria-labelledby="post-title">
+    <header class="post-header">
+      <h2 id="post-title" data-t="writeCard">Write a postcard</h2>
+      <button class="circle" type="button" data-aria="close" autofocus data-post-close><svg class="glyph" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </header>
+    <div class="post-tools">
+      <figure>
+        <canvas width="1920" height="1200" role="img" id="post-proof"></canvas>
+        <figcaption><span id="card-place" aria-live="polite"></span><span id="card-count"></span></figcaption>
+      </figure>
+      <div class="post-form">
+        <fieldset>
+          <legend data-t="chooseScene">Choose a scene</legend>
+          <div class="post-places"></div>
+        </fieldset>
+        <label><span data-t="toPerson">To</span><input id="card-to" maxlength="32" autocomplete="off"></label>
+        <label><span data-t="yourMessage">Your message</span>
+          <textarea id="card-words" maxlength="120" rows="3"></textarea>
+          <span id="post-limit" aria-hidden="true"></span>
+        </label>
+        <label><span data-t="yourSign">Signature</span><input id="card-sign" maxlength="36" autocomplete="off"></label>
+        <div class="post-save">
+          <button type="button" class="cta ink" data-save-card>
+            <span data-t="saveCard">Save postcard</span><svg class="glyph" aria-hidden="true"><use href="#i-save"/></svg>
+          </button>
+          <button type="button" class="print-text" data-clear-card data-t="resetCard">Reset text</button>
+        </div>
+        <p data-t="keptHere" class="private-note">Save an image to share. Your note stays on this page. The card is digital only.</p>
+        <span id="paper-status" role="status"></span>
+      </div>
+    </div>
+  </dialog>
   <dialog id="founders-letter" aria-labelledby="letter-title">
-    <div class="letter-bar"><span data-letter="from"></span><button type="button" autofocus data-close-letter>×</button></div>
+    <div class="letter-bar"><span data-letter="from"></span><button type="button" autofocus data-close-letter><svg class="glyph" aria-hidden="true"><use href="#i-close"/></svg></button></div>
     <article class="letter-paper">
       <header><img src="assets/sign.svg" width="44" height="38" alt=""><h2 id="letter-title" data-letter="title"></h2><p data-letter="thought"></p></header>
       <div class="letter-body"></div>
-      <footer><img src="assets/sol-logo.svg" width="152" height="78" alt="Sol de Calçada"><button type="button" data-letter="return" data-close-letter></button></footer>
+      <footer><p data-letter="campaign"></p><img src="assets/sol-logo.svg" width="152" height="78" alt="Sol de Calçada"><button type="button" data-letter="return" data-close-letter></button></footer>
     </article>
   </dialog>
-  <noscript>请启用 JavaScript 以查看造型、试戴和测试结账。 Enable JavaScript for the fitting room and test checkout.</noscript>
+  <noscript>Please enable JavaScript to explore the collection, try on scarves and preview checkout.</noscript>
 </body>
 </html>

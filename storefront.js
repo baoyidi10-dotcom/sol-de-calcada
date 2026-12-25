@@ -18,17 +18,21 @@ const tracks = [
 // Keep each recording attached to its title, independent of playlist position.
 const opener = tracks.findIndex(track => track.name === playlist.dataset.firstTrack);
 if (opener > 0) tracks.unshift(...tracks.splice(opener, 1));
-const winterSleeves = {garoa:'#e7b85a',vitrine:'#d6a0aa',neblina:'#b9a9bd',serra:'#b8c8a9'};
+// These paper colours and the window ratios are taken from the original Verão na Rua cases.
+const sleeves={
+  quadra:['#88ccc1','#ffc34c'],caju:['#ffd57a','#f0964d'],frevo:['#fea89a','#925199'],jade:['#cbd78f','#2d7664'],
+  garoa:['#e9b857','#905133'],vitrine:['#dea2aa','#8f334c'],neblina:['#bfb3cb','#55425f'],serra:['#b8cbaa','#385b48']
+};
 // Source crops isolate the revised textile from the flat Guangzhou boards.
 const fabricCrops = {
   quadra:[760,764,54,55,646,646],
   caju:[760,764,39,31,682,696],
   frevo:[471,900,27,264,421,421],
   jade:[760,764,53,37,667,684],
-  garoa:[760,596,311,225,279,181],
-  vitrine:[281,900,59,459,175,369],
-  neblina:[471,900,148,337,79,297],
-  serra:[350,900,89,549,146,308]
+  garoa:[760,596,328,244,157,157],
+  vitrine:[281,900,71,625,164,170],
+  neblina:[471,900,148,430,79,101],
+  serra:[350,900,94,645,139,139]
 };
 
 // The carton, lid, tissue and lighting remain the original photographs.
@@ -88,10 +92,11 @@ function pressSeason(selector, key, season) {
 function renderWear() {
   const product = findProduct(wearPicks[wearSeason]);
   pressSeason('[data-wear-season]', 'wearSeason', wearSeason);
+  document.getElementById('wear-current').textContent=product.name;
   document.querySelector('#wear-options').innerHTML = products
     .filter(item => item.season === wearSeason)
-    .map(item => `<button type="button" data-wear="${item.id}" aria-pressed="${item.id === product.id}">
-      <i aria-hidden="true" style="${fabricStyle(item.id)}"></i><span>${item.name}</span>
+    .map(item => `<button type="button" title="${item.name}" aria-label="${item.name}" data-wear="${item.id}" aria-pressed="${item.id === product.id}">
+      <i aria-hidden="true" style="${fabricStyle(item.id)}"></i>
     </button>`).join('');
   document.querySelector('#wear-title+p').textContent=wearSeason==='winter'?
     ['围巾系起来或自然垂下，看看两种搭配。','Tie it close or let it fall over a coat.','Use junto ao pescoço ou solto sobre o casaco.'][languages[lang].index]:t('wearIntro');
@@ -99,13 +104,24 @@ function renderWear() {
   const views = document.querySelector('#wear-views');
   views.style.setProperty('--ways', labels.length);
   views.dataset.season = wearSeason;
-  views.scrollLeft=0;
+  views.dataset.name=product.id;
   views.innerHTML = labels.map((label,index) => {
     const photo = index === 0 ? wornPhoto(product) : stylingAsset(product.id,index);
     const view=wearSeason==='summer'?['worn','hair','bag'][index]:['worn','draped'][index];
-    return `<figure><button type="button" data-style-view="${view}" aria-label="${product.name} · ${t(label)}"><span class="wear-frame"><img src="${photo}" alt="" loading="lazy"></span><span class="wear-label">${t(label)} <span aria-hidden="true">↗</span></span></button></figure>`;
+    return `<figure><button type="button" data-style-view="${view}" aria-describedby="wear-current"><span class="wear-frame"><img src="${photo}" alt="" loading="lazy"></span><span class="wear-label"><span class="style-no">${ordinal(index)}</span> ${t(label)} ${glyph("ne")}</span></button></figure>`;
   }).join('');
+  views.scrollLeft=0;
 }
+const stylesFrame=document.querySelector('#wear-views');
+wearSection.querySelectorAll('[data-style-step]').forEach(b=>b.addEventListener('click',()=>{
+  const slides=Array.from(stylesFrame.children);
+  const end=stylesFrame.scrollWidth-stylesFrame.clientWidth;
+  const offsets=slides.map(slide=>Math.min(end,slide.offsetLeft-slides[0].offsetLeft));
+  const delta=offsets.map(x=>Math.abs(x-stylesFrame.scrollLeft));
+  const active=delta.indexOf(Math.min(...delta));
+  const next=modulo(active+Number(b.dataset.styleStep),slides.length);
+  stylesFrame.scrollTo({left:offsets[next],behavior:reduceMotion.matches?'instant':'smooth'});
+}));
 function openWear(id) {
   const product = findProduct(id);
   wearSeason = product.season;
@@ -118,14 +134,20 @@ function openWear(id) {
 function renderPackages() {
   pressSeason('[data-package-season]','packageSeason',packageSeason);
   packageGrid.innerHTML = products.filter(item => item.season === packageSeason).map(product => {
-    const art = packageSeason === 'summer' ? `<span class="package-art">
-      <img src="assets/sleeve-${product.id}.webp" alt="" width="558" height="780" loading="lazy">
-      <span class="sleeve-window" style="${fabricStyle(product.id)}" aria-hidden="true"></span></span>` :
-      `<span class="package-art package-winter" style="--package:${winterSleeves[product.id]}">
-      <span class="winter-top"><img src="assets/sol-logo.svg" alt="" width="100" height="51"><span>${t('winter')}</span></span>
-      <span class="winter-window" style="${fabricStyle(product.id)}" aria-hidden="true"></span>
-      <span class="winter-name">${product.name}<small>${product.place}</small></span></span>`;
-    return `<button type="button" class="package-button" data-detail="${product.id}" aria-label="${t('product')} · ${product.name}">${art}<strong>${product.name}</strong></button>`;
+    const [paper,trim]=sleeves[product.id];
+    const collection=packageSeason==='summer'?'Verão na Rua':'Inverno na Calçada';
+    const type=packageSeason==='summer'||product.id==='garoa'?'Lenço':'Cachecol';
+    return `<button type="button" class="package-button" data-detail="${product.id}" aria-haspopup="dialog">
+      <span class="package-art" lang="pt-BR" style="--paper-tone:${paper};--edge-tone:${trim};${fabricStyle(product.id)}">
+        <span class="silk-tip"></span>
+        <span class="carton">
+          <span class="carton-top"><img src="assets/sol-logo.svg" alt="" width="115" height="59"> <span>${collection}</span></span>
+          <span class="aperture"><i></i></span>
+          <span class="carton-label">${product.name}</span>
+          <span class="carton-base"><span>${plates[product.id].stamp}</span> <b>${type}</b></span>
+        </span>
+      </span>
+      <span class="inspect-sleeve">${t('heroDetail')} ${glyph('ne')}</span></button>`;
   }).join('');
 }
 let boxIndex=0;
@@ -138,7 +160,7 @@ function renderKits() {
         <span>${t(kit.title)}</span><span class="gift-prints" aria-hidden="true">${items.map(item=>`<i style="${fabricStyle(item.id)}"></i>`).join('')}</span>
       </button></h3>
       <p>${items.map(item => item.name).join(' + ')}</p>
-      <button class="action dark" type="button" data-kit="${kit.id}">${t('buildKit')} <span aria-hidden="true">↗</span></button></article>`;
+      <button class="action dark" type="button" data-kit="${kit.id}">${t('buildKit')} ${glyph("ne")}</button></article>`;
   }).join('');
   previewKit(boxIndex);
 }
@@ -158,6 +180,7 @@ function renderKit() {
       <div class="kit-preview">
         <div id="live-box">${giftBoxVisual(giftBoxKey(activeKit),'',kitPicks)}</div>
         <p>${t('kitIntro')}</p>
+        <button type="button" class="kit-post" data-card="kit" aria-haspopup="dialog">${glyph('letter')}${t('writeCard')}</button>
       </div>
       <div class="kit-custom">
       <div class="kit-tabs" role="group" aria-label="${t('chooseScarf')}">
@@ -177,7 +200,7 @@ function renderKit() {
           </label>`).join('')}</div>
         </fieldset>
       </div>`).join('')}</div>
-      <button type="submit" class="action dark">${t('kitAdd')} <span aria-hidden="true">＋</span></button>
+      <button type="submit" class="action dark">${t('kitAdd')} ${glyph('plus')}</button>
       </div>
     </form></div>`;
 }
@@ -191,19 +214,22 @@ function syncMusicControls() {
   const playing = !soundtrack.paused && !soundtrack.ended;
   const label = t(playing ? 'pauseMusic' : 'playMusic');
   musicToggle.dataset.playing = String(playing);
-  miniPlay.textContent = label;
+  miniPlay.setAttribute('aria-label',label+' · '+tracks[playingTrack].name);
+  miniPlayer.classList.toggle('playing',playing);
+  miniPlayer.querySelector('#current-tune').textContent=tracks[playingTrack].name;
+  miniPlayer.querySelector('.mini-label').style.cssText=fabricStyle(products[playingTrack].id);
   document.dispatchEvent(new Event('store:sound'));
   document.querySelectorAll('[data-track]').forEach(button => {
     const index = Number(button.dataset.track);
     const current = index === playingTrack;
     button.setAttribute('aria-current',String(current));
     button.dataset.playing = String(current && playing);
-    button.setAttribute('aria-label',t(current && playing ? 'pause' : 'play') + ' ' + tracks[index].name);
+    button.setAttribute('aria-label',t(current && playing ? 'pause' : 'play') + ' ' + tracks[index].name+' '+tracks[index].time);
   });
 }
 function renderMusic() {
   const trackButtons = tracks.map((track,index) => `<button type="button" data-track="${index}">
-    <span class="play-icon" aria-hidden="true"></span><span>${track.name}</span><span>${track.time}</span></button>`).join('');
+    <span class="play-icon" aria-hidden="true"></span> <span>${track.name}</span> <span>${track.time}</span></button>`).join('');
   playlist.innerHTML = trackButtons;
   miniTracks.innerHTML = trackButtons;
   document.querySelector('#music-sources').innerHTML = tracks.map(track =>
@@ -219,6 +245,9 @@ function setTrack(index, play = false) {
     soundtrack.play().catch(error => { if (error.name !== 'AbortError') audioError(); });
   } else if (play) soundtrack.pause();
   syncMusicControls();
+}
+for(const button of miniPlayer.querySelectorAll('[data-track-step]')){
+  button.onclick=()=>setTrack(modulo(playingTrack+Number(button.dataset.trackStep),tracks.length),true);
 }
 miniPlay.addEventListener('click',() => setTrack(playingTrack,true));
 miniPlayer.addEventListener('toggle',event => musicToggle.setAttribute('aria-expanded',String(event.newState === 'open')));
@@ -292,7 +321,6 @@ panel.addEventListener('submit',event => {
   event.preventDefault();
   if (!validKitPicks(activeKit,kitPicks)) return;
   addToCart({id:activeKit.id,picks:kitPicks.map(pick => ({...pick}))});
-  panelShow('bag');
 });
 
 function renderStorefront() {
